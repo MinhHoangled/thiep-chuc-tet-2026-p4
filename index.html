@@ -2,10 +2,10 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lì Xì Online - Tết Bính Ngọ 2026</title>
     
-    <!-- Import Fonts -->
+    <!-- Import Fonts (Google Fonts v2 - Hỗ trợ tốt Tiếng Việt) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
@@ -27,7 +27,8 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Montserrat', sans-serif;
+            /* Font dự phòng: Arial, sans-serif để đảm bảo không lỗi khi mạng yếu */
+            font-family: 'Montserrat', Arial, sans-serif;
             background: radial-gradient(circle at center, var(--bright-red), var(--primary-red));
             color: var(--white);
             min-height: 100vh;
@@ -36,6 +37,8 @@
             align-items: center;
             overflow-x: hidden;
             position: relative;
+            /* Chống rung khi cuộn trên mobile */
+            -webkit-overflow-scrolling: touch; 
         }
 
         /* --- Nút Cài Đặt (Góc phải) --- */
@@ -88,6 +91,11 @@
             border: 2px solid var(--gold);
             position: relative; z-index: 10;
             color: var(--text-color);
+        }
+
+        /* Responsive Fix: Giảm padding trên màn hình nhỏ để không bị tràn */
+        @media (max-width: 360px) {
+            .card-container { padding: 20px 15px; width: 95%; }
         }
 
         .corner-decoration {
@@ -145,6 +153,8 @@
             width: 100%; font-family: 'Playfair Display', serif;
             text-transform: uppercase; letter-spacing: 1px;
             margin-bottom: 20px;
+            /* Fix iOS button style */
+            -webkit-appearance: none;
         }
         .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(217, 4, 41, 0.6); }
         .btn-main:active { transform: translateY(1px); }
@@ -159,26 +169,39 @@
             display: block; font-size: 0.9rem; color: var(--primary-red);
             font-weight: 600; margin-bottom: 5px;
         }
+        
+        /* QUAN TRỌNG: Fix lỗi font và zoom trên iPhone */
         .form-control {
-            width: 100%; padding: 10px; border: 1px solid #ddd;
-            border-radius: 5px; font-family: inherit;
+            width: 100%; 
+            padding: 10px; 
+            border: 1px solid #ddd;
+            border-radius: 5px; 
+            
+            /* Kế thừa font từ body để không bị lỗi font mặc định */
+            font-family: inherit; 
+            
+            /* Kích thước chữ tối thiểu 16px để iOS không tự zoom */
+            font-size: 16px; 
+            
+            /* Loại bỏ style mặc định của iOS */
+            -webkit-appearance: none; 
+            -moz-appearance: none;
+            appearance: none;
         }
         .form-control:focus { outline: none; border-color: var(--primary-red); }
 
-        /* SỬA LỖI UI: Chuyển sang Textarea và chỉnh vị trí nút */
         textarea#senderMsg {
-            resize: vertical; /* Cho phép kéo giãn chiều dọc */
-            min-height: 80px; /* Chiều cao tối thiểu */
-            padding-bottom: 35px; /* Chừa chỗ trống ở dưới cho nút */
+            resize: vertical; 
+            min-height: 80px; 
+            padding-bottom: 35px;
             font-family: inherit;
         }
 
-        /* Nút gợi ý nhỏ - Đặt ở góc dưới cùng bên phải */
         .suggestion-btn {
             position: absolute;
             right: 8px;
-            bottom: 8px; /* Căn xuống dưới cùng */
-            top: auto;   /* Bỏ căn lề trên */
+            bottom: 8px; 
+            top: auto;   
             background: var(--gold);
             color: var(--primary-red);
             border: none;
@@ -190,6 +213,8 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             z-index: 5;
             opacity: 0.9;
+            /* Fix font cho nút */
+            font-family: inherit;
         }
         .suggestion-btn:hover { background: #ffec8b; opacity: 1; }
 
@@ -199,6 +224,8 @@
             width: 100%; height: 100%; background: var(--overlay-bg);
             z-index: 100; justify-content: center; align-items: center;
             opacity: 0; transition: opacity 0.3s ease;
+            /* Fix lỗi cuộn modal trên iOS */
+            -webkit-overflow-scrolling: touch;
         }
         .modal.show { display: flex; opacity: 1; }
         .modal-content {
@@ -235,12 +262,20 @@
         .settings-input {
             width: 100%; padding: 8px; margin-bottom: 10px;
             border: 1px solid #ccc; border-radius: 5px;
+            font-family: inherit;
+            font-size: 16px; /* Chặn zoom iOS */
+            -webkit-appearance: none;
         }
         .link-output {
             background: #eee; padding: 10px;
             word-break: break-all; font-size: 0.85rem;
             border-radius: 5px; margin-top: 10px;
             display: none; border: 1px solid var(--gold);
+        }
+        
+        .helper-link {
+            font-size: 0.75rem; color: blue; text-decoration: underline;
+            margin-bottom: 10px; display: inline-block; cursor: pointer;
         }
 
         .copy-btn {
@@ -255,6 +290,7 @@
             transform: translateX(-50%); background: rgba(0,0,0,0.8);
             color: white; padding: 10px 20px; border-radius: 30px;
             z-index: 200; display: none; animation: slideUp 0.3s ease;
+            white-space: nowrap; /* Tránh vỡ dòng toast */
         }
         @keyframes slideUp { from { bottom: -50px; } to { bottom: 20px; } }
 
@@ -264,11 +300,7 @@
         }
         .footer { margin-top: 20px; font-size: 0.8rem; color: #888; }
         
-        /* Hiển thị chủ sở hữu */
-        #owner-display-name {
-            color: var(--primary-red);
-            font-weight: bold;
-        }
+        #owner-display-name { color: var(--primary-red); font-weight: bold; }
 
         @media (max-width: 480px) {
             h1 { font-size: 1.5rem; }
@@ -299,26 +331,25 @@
         
         <p class="random-greeting" id="greeting-text">Đang tải lời chúc...</p>
 
-        <!-- Hiển thị thông tin người nhận -->
-        <p style="margin-bottom: 15px; font-size: 0.9rem;">
-            Gửi tới: <span id="owner-display-name">Minh Hoàng</span>
-        </p>
-
         <button class="btn-main" onclick="openQRModal()">
             <i class="fa-solid fa-envelope-open-text"></i> Lì xì cho tớ đi
         </button>
 
         <div class="sender-form">
             <div class="form-group">
-                <label>Tên của bạn:</label>
-                <input type="text" id="senderName" class="form-control" placeholder="Nhập tên người gửi...">
+                <label>Người nhận:</label>
+                <!-- Thêm autocomplete để tiện điền -->
+                <input type="text" id="receiverNameInput" class="form-control" placeholder="Nhập tên người nhận..." autocomplete="off">
             </div>
+
+            <div class="form-group">
+                <label>Người gửi:</label>
+                <input type="text" id="senderName" class="form-control" placeholder="Nhập tên người gửi..." autocomplete="name">
+            </div>
+
             <div class="form-group">
                 <label>Lời chúc tới gia chủ:</label>
-                <!-- Thay đổi thành Textarea 3 dòng -->
                 <textarea id="senderMsg" class="form-control" rows="3" placeholder="Nhập lời chúc..."></textarea>
-                
-                <!-- Nút Gợi ý lời chúc mới -->
                 <button class="suggestion-btn" onclick="autoFillWish()" title="Tự động tạo lời chúc">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> Gợi ý
                 </button>
@@ -365,7 +396,7 @@
         </div>
     </div>
 
-    <!-- Modal Settings (Tạo trang riêng) -->
+    <!-- Modal Settings -->
     <div class="modal" id="settingsModal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeSettings()">&times;</span>
@@ -387,7 +418,10 @@
 
                 <label style="font-size: 0.8rem; font-weight: bold;">Link Ảnh QR (URL):</label>
                 <input type="text" id="set-qr" class="settings-input" placeholder="https://imgur.com/...">
-                <p style="font-size: 0.7rem; color: #888; margin-top: -5px; margin-bottom: 10px;">*Upload ảnh QR lên imgur.com hoặc postimages.org rồi dán link vào đây.</p>
+                <div style="margin-top: -8px; margin-bottom: 10px;">
+                    <p style="font-size: 0.7rem; color: #888; display: inline;">*Cần link ảnh online.</p>
+                    <a href="https://postimages.org/" target="_blank" class="helper-link">Bấm vào đây để up ảnh lấy link</a>
+                </div>
             </div>
 
             <button class="btn-main" onclick="generateMyLink()" style="font-size: 1rem; padding: 10px;">
@@ -413,7 +447,6 @@
             bankName: "Ngân Hàng Mẫu",
             bankNumber: "0000000000",
             qrUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ChucMungNamMoi", 
-            // Cập nhật bộ lời chúc dài và ý nghĩa hơn
             greetings: [
                 "Năm Bính Ngọ chúc bạn: Tiền vào cửa trước, vàng vào cửa sau, hai cái gặp nhau, chui vào két sắt.",
                 "Xuân này hơn hẳn mấy xuân qua. Phúc lộc đưa nhau đến từng nhà. Vài lời cung chúc tân niên mới. Vạn sự an khang vạn sự lành.",
@@ -438,30 +471,19 @@
         // ==========================================
 
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Kiểm tra URL xem có thông tin tùy chỉnh không
             checkUrlParams();
-
-            // 2. Cập nhật giao diện
             updateUI();
-            
-            // 3. Hiệu ứng nền
             createFallingFlowers();
-
-            // 4. Random lời chào header
             const randomGreeting = config.greetings[Math.floor(Math.random() * config.greetings.length)];
             document.getElementById('greeting-text').innerText = `"${randomGreeting}"`;
         });
 
-        // --- HÀM XỬ LÝ URL PARAMS (Cốt lõi của tính năng linh hoạt) ---
         function checkUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
             const data = urlParams.get('data');
-
             if (data) {
                 try {
-                    // Giải mã Base64 để lấy thông tin JSON
                     const decodedData = JSON.parse(atob(data));
-                    // Ghi đè config
                     if(decodedData.n) config.ownerName = decodedData.n;
                     if(decodedData.h) config.accountHolder = decodedData.h;
                     if(decodedData.b) config.bankName = decodedData.b;
@@ -478,23 +500,16 @@
             document.getElementById('bank-number').innerText = config.bankNumber;
             document.getElementById('account-holder').innerText = config.accountHolder;
             document.getElementById('qr-img').src = config.qrUrl;
-            // Lưu ý: Footer giờ cố định là "Minh Hoàng", không cập nhật theo config nữa để giữ credit
-            document.getElementById('owner-display-name').innerText = config.ownerName;
+            document.getElementById('receiverNameInput').value = config.ownerName;
         }
 
-        // --- TÍNH NĂNG GỢI Ý LỜI CHÚC (Yêu cầu 1) ---
         function autoFillWish() {
             const wishes = config.greetings;
-            // Lọc bớt các câu quá dài nếu muốn, hoặc lấy random tất cả
             const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
-            
-            // Hiệu ứng gõ chữ
             const inputEl = document.getElementById('senderMsg');
             inputEl.value = "";
             let i = 0;
-            // Dừng effect cũ nếu đang chạy (tránh lỗi đè chữ)
             if (window.typeWriterInterval) clearInterval(window.typeWriterInterval);
-            
             window.typeWriterInterval = setInterval(() => {
                 if (i < randomWish.length) {
                     inputEl.value += randomWish.charAt(i);
@@ -502,13 +517,11 @@
                 } else {
                     clearInterval(window.typeWriterInterval);
                 }
-            }, 20); // Tăng tốc độ gõ một chút
+            }, 20);
         }
 
-        // --- TÍNH NĂNG TẠO LINK RIÊNG (Yêu cầu 2 & 3) ---
         function openSettings() {
             document.getElementById('settingsModal').classList.add('show');
-            // Điền sẵn thông tin hiện tại vào form
             document.getElementById('set-name').value = config.ownerName;
             document.getElementById('set-holder').value = config.accountHolder;
             document.getElementById('set-bank').value = config.bankName;
@@ -529,16 +542,12 @@
                 num: document.getElementById('set-number').value,
                 qr: document.getElementById('set-qr').value
             };
-
-            // Mã hóa thành chuỗi Base64 gọn gàng
             const jsonString = JSON.stringify(newData);
-            const encodedData = btoa(unescape(encodeURIComponent(jsonString))); // Fix lỗi ký tự tiếng Việt khi encode base64
-
-            // Tạo URL đầy đủ
+            // Fix lỗi mã hóa tiếng Việt bằng cách encodeURIComponent trước khi btoa
+            const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
             const currentUrl = window.location.href.split('?')[0];
             const finalLink = `${currentUrl}?data=${encodedData}`;
 
-            // Hiển thị và Copy
             const linkArea = document.getElementById('generated-link-area');
             const linkText = document.getElementById('final-link');
             
@@ -550,7 +559,6 @@
                 showToast("Đã tạo và copy link! Gửi ngay cho bạn bè nào.");
             });
             
-            // Cập nhật luôn giao diện hiện tại để preview
             config.ownerName = newData.n;
             config.accountHolder = newData.h;
             config.bankName = newData.b;
@@ -559,7 +567,6 @@
             updateUI();
         }
 
-        // --- CÁC HÀM CƠ BẢN KHÁC ---
         function openQRModal() { document.getElementById('qrModal').classList.add('show'); }
         function closeQRModal() { document.getElementById('qrModal').classList.remove('show'); }
         
@@ -583,17 +590,17 @@
 
         function submitWish() {
             const name = document.getElementById('senderName').value;
+            const receiver = document.getElementById('receiverNameInput').value;
             const msg = document.getElementById('senderMsg').value;
             if (!name || !msg) { showToast("Nhập tên và lời chúc đi bạn ơi!"); return; }
             fireConfetti();
             const randomThanks = config.thankYouMessages[Math.floor(Math.random() * config.thankYouMessages.length)];
             setTimeout(() => {
-                alert(`Gửi lời chúc thành công!\n\n${config.ownerName} nhắn: "${randomThanks}"`);
+                alert(`Gửi lời chúc thành công!\n\n${receiver} nhắn: "${randomThanks}"`);
                 openQRModal();
             }, 800);
         }
 
-        // --- Hiệu ứng Hoa rơi & Pháo hoa (Giữ nguyên) ---
         function createFallingFlowers() {
             const container = document.getElementById('falling-container');
             const colors = ['#FFD700', '#FFC0CB', '#FFFFFF'];

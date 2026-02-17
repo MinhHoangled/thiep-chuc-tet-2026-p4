@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lì Xì Online - Tết Bính Ngọ 2026</title>
     
-    <!-- Import Fonts (Google Fonts v2 - Hỗ trợ tốt Tiếng Việt) -->
+    <!-- Import Fonts (Google Fonts v2) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -27,7 +27,6 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            /* Font dự phòng: Arial, sans-serif để đảm bảo không lỗi khi mạng yếu */
             font-family: 'Montserrat', Arial, sans-serif;
             background: radial-gradient(circle at center, var(--bright-red), var(--primary-red));
             color: var(--white);
@@ -37,6 +36,12 @@
             align-items: center;
             overflow-x: hidden;
             position: relative;
+            
+            /* --- CẢI THIỆN ĐỘ NÉT CỦA CHỮ (New) --- */
+            -webkit-font-smoothing: antialiased; /* Làm mịn chữ trên iOS/Mac */
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility; /* Tối ưu hiển thị văn bản */
+            
             /* Chống rung khi cuộn trên mobile */
             -webkit-overflow-scrolling: touch; 
         }
@@ -93,7 +98,6 @@
             color: var(--text-color);
         }
 
-        /* Responsive Fix: Giảm padding trên màn hình nhỏ để không bị tràn */
         @media (max-width: 360px) {
             .card-container { padding: 20px 15px; width: 95%; }
         }
@@ -114,6 +118,7 @@
             text-transform: uppercase;
             font-weight: 900;
             text-shadow: 1px 1px 0px var(--gold);
+            letter-spacing: 0.5px; /* Tăng khoảng cách chữ nhẹ để thoáng hơn */
         }
 
         .sub-title {
@@ -139,7 +144,8 @@
 
         .random-greeting {
             font-style: italic; color: #555; margin-bottom: 25px;
-            min-height: 40px; font-size: 1rem; line-height: 1.4;
+            min-height: 40px; font-size: 1rem; line-height: 1.5;
+            font-weight: 500;
         }
 
         /* --- Buttons & Form --- */
@@ -153,7 +159,6 @@
             width: 100%; font-family: 'Playfair Display', serif;
             text-transform: uppercase; letter-spacing: 1px;
             margin-bottom: 20px;
-            /* Fix iOS button style */
             -webkit-appearance: none;
         }
         .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(217, 4, 41, 0.6); }
@@ -167,28 +172,25 @@
         .form-group { margin-bottom: 10px; text-align: left; position: relative; }
         .form-group label {
             display: block; font-size: 0.9rem; color: var(--primary-red);
-            font-weight: 600; margin-bottom: 5px;
+            font-weight: 700; /* Đậm hơn một chút */
+            margin-bottom: 5px;
         }
         
         /* QUAN TRỌNG: Fix lỗi font và zoom trên iPhone */
         .form-control {
             width: 100%; 
-            padding: 10px; 
+            padding: 12px; /* Tăng padding để nhìn thoáng hơn */
             border: 1px solid #ddd;
-            border-radius: 5px; 
-            
-            /* Kế thừa font từ body để không bị lỗi font mặc định */
+            border-radius: 8px; /* Bo góc mềm mại hơn */
             font-family: inherit; 
-            
-            /* Kích thước chữ tối thiểu 16px để iOS không tự zoom */
             font-size: 16px; 
-            
-            /* Loại bỏ style mặc định của iOS */
+            font-weight: 500; /* Chữ nhập vào đậm hơn chút cho dễ đọc */
+            color: #333;
             -webkit-appearance: none; 
             -moz-appearance: none;
             appearance: none;
         }
-        .form-control:focus { outline: none; border-color: var(--primary-red); }
+        .form-control:focus { outline: none; border-color: var(--primary-red); background: #fff; }
 
         textarea#senderMsg {
             resize: vertical; 
@@ -213,7 +215,6 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             z-index: 5;
             opacity: 0.9;
-            /* Fix font cho nút */
             font-family: inherit;
         }
         .suggestion-btn:hover { background: #ffec8b; opacity: 1; }
@@ -224,7 +225,6 @@
             width: 100%; height: 100%; background: var(--overlay-bg);
             z-index: 100; justify-content: center; align-items: center;
             opacity: 0; transition: opacity 0.3s ease;
-            /* Fix lỗi cuộn modal trên iOS */
             -webkit-overflow-scrolling: touch;
         }
         .modal.show { display: flex; opacity: 1; }
@@ -255,15 +255,15 @@
             display: flex; justify-content: space-between;
             margin-bottom: 8px; font-size: 0.95rem;
         }
-        .bank-label { color: #666; }
+        .bank-label { color: #666; font-weight: 500; }
         .bank-value { font-weight: bold; color: var(--primary-red); }
 
         /* Settings Modal specific */
         .settings-input {
-            width: 100%; padding: 8px; margin-bottom: 10px;
+            width: 100%; padding: 10px; margin-bottom: 10px;
             border: 1px solid #ccc; border-radius: 5px;
             font-family: inherit;
-            font-size: 16px; /* Chặn zoom iOS */
+            font-size: 16px;
             -webkit-appearance: none;
         }
         .link-output {
@@ -290,7 +290,8 @@
             transform: translateX(-50%); background: rgba(0,0,0,0.8);
             color: white; padding: 10px 20px; border-radius: 30px;
             z-index: 200; display: none; animation: slideUp 0.3s ease;
-            white-space: nowrap; /* Tránh vỡ dòng toast */
+            white-space: nowrap; 
+            font-weight: 500;
         }
         @keyframes slideUp { from { bottom: -50px; } to { bottom: 20px; } }
 
@@ -416,11 +417,19 @@
                 <label style="font-size: 0.8rem; font-weight: bold;">Số Tài Khoản:</label>
                 <input type="text" id="set-number" class="settings-input" placeholder="0123456789">
 
-                <label style="font-size: 0.8rem; font-weight: bold;">Link Ảnh QR (URL):</label>
-                <input type="text" id="set-qr" class="settings-input" placeholder="https://imgur.com/...">
-                <div style="margin-top: -8px; margin-bottom: 10px;">
-                    <p style="font-size: 0.7rem; color: #888; display: inline;">*Cần link ảnh online.</p>
-                    <a href="https://postimages.org/" target="_blank" class="helper-link">Bấm vào đây để up ảnh lấy link</a>
+                <!-- Phần cập nhật ảnh QR -->
+                <label style="font-size: 0.8rem; font-weight: bold;">Link Ảnh QR:</label>
+                <input type="text" id="set-qr" class="settings-input" placeholder="https://..." style="margin-bottom: 5px;">
+                
+                <div style="background: #f5f5f5; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.8rem;">
+                    <div style="margin-bottom: 8px;">
+                        <strong>Cách 1 (Khuyên dùng để chia sẻ):</strong><br>
+                        <a href="https://postimages.org/" target="_blank" class="helper-link">Bấm vào đây để up ảnh lấy link online</a>.
+                    </div>
+                    <div>
+                        <strong>Cách 2 (Chỉ xem trước trên máy này):</strong><br>
+                        <input type="file" id="local-upload" accept="image/*" style="font-size: 0.8rem; margin-top: 5px;">
+                    </div>
                 </div>
             </div>
 
@@ -476,14 +485,37 @@
             createFallingFlowers();
             const randomGreeting = config.greetings[Math.floor(Math.random() * config.greetings.length)];
             document.getElementById('greeting-text').innerText = `"${randomGreeting}"`;
+            
+            // Lắng nghe sự kiện tải ảnh từ máy (local upload)
+            document.getElementById('local-upload').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        config.qrUrl = evt.target.result; // Lưu Base64
+                        updateUI();
+                        // Reset input link online để tránh nhầm lẫn
+                        document.getElementById('set-qr').value = "";
+                        showToast("Đã tải ảnh lên! Lưu ý: Ảnh này chỉ hiện trên máy bạn.");
+                        // Mở QR Modal cho người dùng xem thử kết quả
+                        setTimeout(() => openQRModal(), 500);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
         });
 
+        // --- SỬA LỖI MÃ HÓA (Quan trọng nhất) ---
         function checkUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
             const data = urlParams.get('data');
             if (data) {
                 try {
-                    const decodedData = JSON.parse(atob(data));
+                    // CŨ: JSON.parse(atob(data)) -> Gây lỗi font
+                    // MỚI: Thêm decodeURIComponent(escape(...)) để dịch đúng Tiếng Việt
+                    const decodedString = decodeURIComponent(escape(atob(data)));
+                    const decodedData = JSON.parse(decodedString);
+                    
                     if(decodedData.n) config.ownerName = decodedData.n;
                     if(decodedData.h) config.accountHolder = decodedData.h;
                     if(decodedData.b) config.bankName = decodedData.b;
@@ -526,7 +558,13 @@
             document.getElementById('set-holder').value = config.accountHolder;
             document.getElementById('set-bank').value = config.bankName;
             document.getElementById('set-number').value = config.bankNumber;
-            document.getElementById('set-qr').value = config.qrUrl;
+            
+            // Nếu QR hiện tại không phải base64 (tức là link online), hiển thị vào ô input
+            if (!config.qrUrl.startsWith('data:')) {
+                document.getElementById('set-qr').value = config.qrUrl;
+            } else {
+                document.getElementById('set-qr').value = ""; // Không hiện base64 vì quá dài
+            }
         }
 
         function closeSettings() {
@@ -535,15 +573,26 @@
         }
 
         function generateMyLink() {
+            // Kiểm tra xem người dùng có đang dùng ảnh Base64 (local) không
+            if (config.qrUrl.startsWith('data:')) {
+                alert("Lưu ý quan trọng:\n\nBạn đang dùng ảnh tải trực tiếp từ máy (file ảnh này quá lớn để tạo đường link).\n\nĐể chia sẻ cho bạn bè, vui lòng dùng Cách 1: Up ảnh lên web (như postimages.org) sau đó dán link ảnh vào ô 'Link Ảnh QR'.");
+                return; // Dừng tạo link để tránh lỗi
+            }
+
+            // Lấy giá trị từ các ô input (ưu tiên) hoặc config hiện tại
+            const inputQr = document.getElementById('set-qr').value.trim();
+            const finalQr = inputQr ? inputQr : config.qrUrl;
+
             const newData = {
                 n: document.getElementById('set-name').value,
                 h: document.getElementById('set-holder').value,
                 b: document.getElementById('set-bank').value,
                 num: document.getElementById('set-number').value,
-                qr: document.getElementById('set-qr').value
+                qr: finalQr
             };
+            
             const jsonString = JSON.stringify(newData);
-            // Fix lỗi mã hóa tiếng Việt bằng cách encodeURIComponent trước khi btoa
+            // Mã hóa đúng chuẩn UTF-8 để không bị lỗi font
             const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
             const currentUrl = window.location.href.split('?')[0];
             const finalLink = `${currentUrl}?data=${encodedData}`;
@@ -559,6 +608,7 @@
                 showToast("Đã tạo và copy link! Gửi ngay cho bạn bè nào.");
             });
             
+            // Cập nhật giao diện preview luôn
             config.ownerName = newData.n;
             config.accountHolder = newData.h;
             config.bankName = newData.b;

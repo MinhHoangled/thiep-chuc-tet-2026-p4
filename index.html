@@ -505,7 +505,7 @@
             });
         });
 
-        // --- SỬA LỖI MÃ HÓA (Quan trọng nhất) ---
+        // --- SỬA LỖI MÃ HÓA & NẠP DỮ LIỆU ---
         function checkUrlParams() {
             const urlParams = new URLSearchParams(window.location.search);
             const data = urlParams.get('data');
@@ -607,6 +607,9 @@
             const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
             const currentUrl = window.location.href.split('?')[0];
             const finalLink = `${currentUrl}?data=${encodedData}`;
+
+            // --- TỰ ĐỘNG CẬP NHẬT LINK TRÊN THANH ĐỊA CHỈ (FIX LỖI QUAN TRỌNG) ---
+            window.history.pushState({}, '', finalLink);
 
             const linkArea = document.getElementById('generated-link-area');
             const linkText = document.getElementById('final-link');

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lì Xì Online - Tết Bính Ngọ 2026</title>
     
-    <!-- Import Fonts (Google Fonts v2) -->
+    <!-- Import Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,270 +38,186 @@
             overflow-x: hidden;
             position: relative;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
             -webkit-overflow-scrolling: touch; 
         }
 
-        /* --- Nút Cài Đặt (Góc phải) --- */
+        /* --- Nút Cài Đặt --- */
         .settings-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(0,0,0,0.3);
-            color: var(--gold);
+            position: fixed; top: 20px; right: 20px;
+            background: rgba(0,0,0,0.3); color: var(--gold);
             border: 2px solid var(--gold);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 100;
-            transition: all 0.3s;
+            width: 40px; height: 40px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; z-index: 100; transition: all 0.3s;
         }
-        .settings-btn:hover {
-            background: var(--gold);
-            color: var(--primary-red);
-            transform: rotate(90deg);
-        }
+        .settings-btn:hover { background: var(--gold); color: var(--primary-red); transform: rotate(90deg); }
 
         /* --- Hiệu ứng nền --- */
         .falling-container {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             pointer-events: none; z-index: 1; overflow: hidden;
         }
         .flower {
-            position: absolute;
-            background-color: var(--light-gold);
-            width: 10px; height: 10px;
-            border-radius: 50% 0 50% 50%;
-            opacity: 0.8;
-            animation: fall linear infinite;
+            position: absolute; background-color: var(--light-gold);
+            width: 10px; height: 10px; border-radius: 50% 0 50% 50%;
+            opacity: 0.8; animation: fall linear infinite;
         }
         @keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
 
         /* --- Container Chính --- */
         .card-container {
-            background: rgba(255, 255, 255, 0.95);
-            width: 90%; max-width: 450px;
-            border-radius: 20px; padding: 30px;
+            background: rgba(255, 255, 255, 0.98);
+            width: 95%; max-width: 450px;
+            border-radius: 20px; padding: 25px;
             text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 20px var(--gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px var(--gold);
             border: 2px solid var(--gold);
             position: relative; z-index: 10;
             color: var(--text-color);
-            margin-top: 20px; margin-bottom: 20px;
+            margin: 20px 0;
         }
 
-        @media (max-width: 360px) {
-            .card-container { padding: 20px 15px; width: 95%; }
-        }
-
-        .corner-decoration {
-            position: absolute; width: 50px; height: 50px; pointer-events: none;
-        }
-        .top-left { top: -10px; left: -10px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); }
-        .top-right { top: -10px; right: -10px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
-        .bottom-left { bottom: -10px; left: -10px; border-bottom: 3px solid var(--gold); border-left: 3px solid var(--gold); }
-        .bottom-right { bottom: -10px; right: -10px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+        .corner-decoration { position: absolute; width: 40px; height: 40px; pointer-events: none; }
+        .top-left { top: -8px; left: -8px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+        .top-right { top: -8px; right: -8px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+        .bottom-left { bottom: -8px; left: -8px; border-bottom: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+        .bottom-right { bottom: -8px; right: -8px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); }
 
         h1 {
             font-family: 'Playfair Display', serif;
-            color: var(--primary-red);
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            font-weight: 900;
-            text-shadow: 1px 1px 0px var(--gold);
-            letter-spacing: 0.5px;
+            color: var(--primary-red); font-size: 1.8rem;
+            margin-bottom: 5px; text-transform: uppercase;
+            font-weight: 900; letter-spacing: 0.5px;
         }
 
         .sub-title {
-            font-family: 'Dancing Script', cursive;
-            font-size: 2rem;
-            color: var(--gold);
-            background: var(--primary-red);
-            display: inline-block;
-            padding: 5px 20px;
-            border-radius: 50px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-family: 'Dancing Script', cursive; font-size: 1.8rem;
+            color: var(--gold); background: var(--primary-red);
+            display: inline-block; padding: 2px 15px;
+            border-radius: 50px; margin-bottom: 15px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
         }
 
         .horse-icon {
-            font-size: 4rem; color: var(--primary-red); margin: 15px 0;
+            font-size: 3.5rem; color: var(--primary-red); margin: 10px 0;
             animation: gallop 2s infinite ease-in-out;
         }
         @keyframes gallop {
             0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(-5deg); }
+            50% { transform: translateY(-8px) rotate(-5deg); }
         }
 
-        .random-greeting {
-            font-style: italic; color: #555; margin-bottom: 25px;
-            min-height: 40px; font-size: 1rem; line-height: 1.5;
-            font-weight: 500;
+        /* --- VIEW MODE (Người nhận thấy cái này) --- */
+        .message-card {
+            background: #fff5f5; border: 2px dashed var(--primary-red);
+            border-radius: 15px; padding: 20px; margin-bottom: 20px;
+            position: relative;
         }
-
-        /* --- Buttons & Form --- */
-        .btn-main {
-            background: linear-gradient(45deg, var(--primary-red), var(--bright-red));
-            color: var(--gold); border: none;
-            padding: 15px 30px; font-size: 1.2rem; font-weight: bold;
-            border-radius: 50px; cursor: pointer;
-            box-shadow: 0 5px 15px rgba(217, 4, 41, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
-            width: 100%; font-family: 'Playfair Display', serif;
-            text-transform: uppercase; letter-spacing: 1px;
-            margin-bottom: 15px;
-            -webkit-appearance: none;
+        .message-card::before {
+            content: "\f10d"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+            position: absolute; top: -15px; left: 10px;
+            font-size: 2rem; color: var(--gold); background: var(--primary-red);
+            padding: 5px; border-radius: 5px;
         }
-        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(217, 4, 41, 0.6); }
-        .btn-main:active { transform: translateY(1px); }
-
-        /* Nút copy link chia sẻ */
-        .btn-share {
-            background: linear-gradient(45deg, #11998e, #38ef7d);
-            color: white; border: none;
-            padding: 12px 20px; font-size: 1rem; font-weight: bold;
-            border-radius: 50px; cursor: pointer;
-            width: 100%; margin-top: 10px;
-            box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3);
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+        .msg-to { font-size: 0.9rem; color: #666; font-style: italic; margin-bottom: 5px; text-align: left; }
+        .msg-content { 
+            font-family: 'Dancing Script', cursive; 
+            font-size: 1.6rem; color: var(--primary-red); 
+            line-height: 1.4; margin: 15px 0;
+            font-weight: bold;
         }
-        .btn-share:hover { filter: brightness(1.1); }
+        .msg-from { font-size: 1rem; color: #333; font-weight: bold; text-align: right; margin-top: 10px; }
 
+        /* --- EDIT MODE (Người tạo thấy cái này) --- */
         .sender-form {
-            background: #fff0f0; padding: 15px;
+            background: #f8f9fa; padding: 15px;
             border-radius: 10px; margin-top: 15px;
-            border: 1px dashed var(--primary-red);
-        }
-        .form-group { margin-bottom: 10px; text-align: left; position: relative; }
-        .form-group label {
-            display: block; font-size: 0.9rem; color: var(--primary-red);
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-        
-        .form-control {
-            width: 100%; padding: 12px;
             border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: inherit; font-size: 16px; font-weight: 500; color: #333;
-            -webkit-appearance: none; -moz-appearance: none; appearance: none;
         }
-        .form-control:focus { outline: none; border-color: var(--primary-red); background: #fff; }
-
-        textarea#senderMsg {
-            resize: vertical; min-height: 80px; padding-bottom: 35px;
-            font-family: inherit;
+        .form-group { margin-bottom: 12px; text-align: left; position: relative; }
+        .form-group label {
+            display: block; font-size: 0.85rem; color: var(--primary-red);
+            font-weight: 700; margin-bottom: 5px;
         }
+        .form-control {
+            width: 100%; padding: 10px; border: 1px solid #ccc;
+            border-radius: 6px; font-family: inherit; font-size: 16px;
+        }
+        textarea.form-control { min-height: 80px; resize: vertical; }
 
         .suggestion-btn {
-            position: absolute; right: 8px; bottom: 8px; top: auto;   
-            background: var(--gold); color: var(--primary-red);
-            border: none; border-radius: 5px; padding: 4px 10px;
-            font-size: 0.75rem; cursor: pointer; font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 5;
-            opacity: 0.9; font-family: inherit;
+            position: absolute; right: 5px; top: 28px;
+            background: var(--light-gold); color: var(--primary-red);
+            border: 1px solid var(--gold); border-radius: 4px; padding: 2px 8px;
+            font-size: 0.7rem; cursor: pointer; font-weight: bold;
         }
-        .suggestion-btn:hover { background: #ffec8b; opacity: 1; }
+
+        /* --- Buttons --- */
+        .btn-main {
+            background: linear-gradient(45deg, var(--primary-red), var(--bright-red));
+            color: var(--gold); border: none; width: 100%;
+            padding: 12px; font-size: 1.1rem; font-weight: bold;
+            border-radius: 50px; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(217, 4, 41, 0.4);
+            margin-bottom: 15px; text-transform: uppercase;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .btn-share {
+            background: #28a745; color: white; border: none;
+            padding: 12px; font-size: 1rem; font-weight: bold;
+            border-radius: 8px; cursor: pointer; width: 100%;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% {box-shadow: 0 0 0 0 rgba(40,167,69,0.7);} 70% {box-shadow: 0 0 0 10px rgba(40,167,69,0);} 100% {box-shadow: 0 0 0 0 rgba(40,167,69,0);} }
+
+        .btn-outline {
+            background: transparent; border: 1px solid #666; color: #666;
+            padding: 8px; width: 100%; border-radius: 50px; font-size: 0.9rem; cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .link-box {
+            display: none; background: #e8f5e9; border: 1px dashed #28a745;
+            padding: 10px; border-radius: 5px; font-size: 0.8rem;
+            margin-top: 10px; word-break: break-all; text-align: left;
+        }
 
         /* --- Modals --- */
         .modal {
             display: none; position: fixed; top: 0; left: 0;
             width: 100%; height: 100%; background: var(--overlay-bg);
             z-index: 100; justify-content: center; align-items: center;
-            opacity: 0; transition: opacity 0.3s ease;
-            -webkit-overflow-scrolling: touch;
         }
-        .modal.show { display: flex; opacity: 1; }
+        .modal.show { display: flex; }
         .modal-content {
-            background: white; padding: 30px; border-radius: 15px;
-            width: 90%; max-width: 400px; text-align: center;
-            position: relative; transform: scale(0.7);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 4px solid var(--gold);
-            max-height: 90vh; overflow-y: auto;
+            background: white; padding: 25px; border-radius: 15px;
+            width: 90%; max-width: 380px; text-align: center;
+            border: 3px solid var(--gold); position: relative;
         }
-        .modal.show .modal-content { transform: scale(1); }
-        .close-btn {
-            position: absolute; top: 10px; right: 15px;
-            font-size: 24px; cursor: pointer; color: #999;
-        }
-
-        .qr-image {
-            width: 200px; height: 200px; object-fit: contain;
-            margin: 10px auto; border: 1px solid #eee; padding: 5px;
-        }
-        .bank-info {
-            margin-top: 15px; text-align: left; background: #f9f9f9;
-            padding: 15px; border-radius: 8px;
-        }
-        .bank-row {
-            display: flex; justify-content: space-between;
-            margin-bottom: 8px; font-size: 0.95rem;
-        }
-        .bank-label { color: #666; font-weight: 500; }
+        .close-btn { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; }
+        
+        .qr-image { width: 180px; height: 180px; object-fit: contain; margin: 10px auto; border: 1px solid #eee; }
+        .bank-info { margin-top: 10px; text-align: left; background: #f9f9f9; padding: 10px; border-radius: 5px; font-size: 0.9rem; }
+        .bank-row { display: flex; justify-content: space-between; margin-bottom: 5px; }
         .bank-value { font-weight: bold; color: var(--primary-red); }
 
-        /* Settings Modal specific */
-        .settings-input {
-            width: 100%; padding: 10px; margin-bottom: 10px;
-            border: 1px solid #ccc; border-radius: 5px;
-            font-family: inherit; font-size: 16px;
-            -webkit-appearance: none;
-        }
-        .link-output {
-            background: #e8f5e9; padding: 10px;
-            word-break: break-all; font-size: 0.85rem;
-            border-radius: 5px; margin-top: 10px;
-            display: none; border: 1px solid var(--success-green);
-            color: #2e7d32;
-        }
-        
-        .helper-link {
-            font-size: 0.75rem; color: blue; text-decoration: underline;
-            margin-bottom: 10px; display: inline-block; cursor: pointer;
-        }
-
-        .copy-btn {
-            background: #eee; border: none; padding: 2px 8px;
-            border-radius: 4px; cursor: pointer; font-size: 0.8rem;
-            margin-left: 5px; transition: background 0.2s;
-        }
-        .copy-btn:hover { background: #ddd; }
-
         .toast {
-            position: fixed; bottom: 20px; left: 50%;
-            transform: translateX(-50%); background: rgba(0,0,0,0.85);
-            color: white; padding: 12px 25px; border-radius: 30px;
-            z-index: 200; display: none; animation: slideUp 0.3s ease;
-            white-space: nowrap; font-weight: 500; text-align: center;
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: rgba(0,0,0,0.9); color: white; padding: 12px 20px;
+            border-radius: 30px; z-index: 200; display: none; font-size: 0.9rem; white-space: nowrap;
         }
-        @keyframes slideUp { from { bottom: -50px; } to { bottom: 20px; } }
 
-        #confetti-canvas {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none; z-index: 99;
-        }
-        .footer { margin-top: 20px; font-size: 0.8rem; color: #888; }
-        
-        @media (max-width: 480px) {
-            h1 { font-size: 1.5rem; }
-            .sub-title { font-size: 1.8rem; }
-        }
+        .hidden { display: none !important; }
+        #confetti-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99; }
     </style>
 </head>
 <body>
 
     <!-- Nút Cài Đặt -->
-    <div class="settings-btn" onclick="openSettings()" title="Tạo trang Lì Xì của bạn">
-        <i class="fa-solid fa-gear"></i>
-    </div>
+    <div class="settings-btn" onclick="openSettings()"><i class="fa-solid fa-gear"></i></div>
 
     <canvas id="confetti-canvas"></canvas>
     <div class="falling-container" id="falling-container"></div>
@@ -313,89 +229,87 @@
         <div class="corner-decoration bottom-right"></div>
 
         <div class="horse-icon"><i class="fa-solid fa-horse-head"></i></div>
-        
         <h1>Chúc Mừng Năm Mới</h1>
         <div class="sub-title">Xuân Bính Ngọ 2026</div>
-        
-        <p class="random-greeting" id="greeting-text">Đang tải lời chúc...</p>
 
-        <button class="btn-main" onclick="openQRModal()">
-            <i class="fa-solid fa-envelope-open-text"></i> Lì xì cho tớ đi
-        </button>
+        <!-- === CHẾ ĐỘ XEM (VIEW MODE) === -->
+        <!-- Chỉ hiện khi có dữ liệu từ link -->
+        <div id="view-mode-area" class="hidden">
+            <div class="message-card">
+                <div class="msg-to">Gửi đến: <span id="view-receiver" style="font-weight: bold; color: #333;"></span></div>
+                <div class="msg-content" id="view-message"></div>
+                <div class="msg-from">Từ: <span id="view-sender"></span> <i class="fa-solid fa-heart" style="color:red; font-size: 0.8rem;"></i></div>
+            </div>
 
-        <div class="sender-form">
-            <h3 style="color: var(--primary-red); margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid #ffcccc; padding-bottom: 5px;">
-                <i class="fa-solid fa-pen-nib"></i> Viết lời chúc
-            </h3>
+            <button class="btn-main" onclick="openQRModal()">
+                <i class="fa-solid fa-envelope-open-text"></i> Lì xì cho <span id="view-owner-name">mình</span>
+            </button>
             
-            <div class="form-group">
-                <label>Người nhận (Bạn muốn gửi cho ai?):</label>
-                <input type="text" id="receiverNameInput" class="form-control" placeholder="Ví dụ: Bạn Lan, Vợ yêu..." autocomplete="off">
-            </div>
+            <button class="btn-outline" onclick="switchToEditMode()">
+                <i class="fa-solid fa-pen"></i> Tôi cũng muốn tạo thiệp
+            </button>
+        </div>
 
-            <div class="form-group">
-                <label>Người gửi (Tên của bạn):</label>
-                <input type="text" id="senderName" class="form-control" placeholder="Nhập tên của bạn..." autocomplete="name">
-            </div>
+        <!-- === CHẾ ĐỘ SỬA (EDIT MODE) === -->
+        <!-- Hiện khi vào trang chủ hoặc bấm tạo thiệp -->
+        <div id="edit-mode-area">
+            <p class="random-greeting" id="greeting-quote">"Tết này vẫn giống tết xưa. Vẫn đi xe số vẫn chưa có bồ."</p>
 
-            <div class="form-group">
-                <label>Lời chúc:</label>
-                <textarea id="senderMsg" class="form-control" rows="3" placeholder="Nhập lời chúc..."></textarea>
-                <button class="suggestion-btn" onclick="autoFillWish()" title="Tự động tạo lời chúc">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i> Gợi ý
+            <button class="btn-main" onclick="openQRModal()">
+                <i class="fa-solid fa-envelope-open-text"></i> Lì xì cho tớ đi
+            </button>
+
+            <div class="sender-form">
+                <h3 style="color: var(--primary-red); font-size: 1rem; margin-bottom: 10px; border-bottom: 1px dashed #ccc; padding-bottom: 5px;">
+                    <i class="fa-solid fa-pen-nib"></i> Tạo Thiệp Của Bạn
+                </h3>
+
+                <div class="form-group">
+                    <label>Bạn gửi cho ai? (Người nhận)</label>
+                    <input type="text" id="inputReceiver" class="form-control" placeholder="VD: Vợ Yêu, Bạn Thân...">
+                </div>
+
+                <div class="form-group">
+                    <label>Tên của bạn (Người gửi)</label>
+                    <input type="text" id="inputSender" class="form-control" placeholder="VD: Chồng, Minh...">
+                </div>
+
+                <div class="form-group">
+                    <label>Lời chúc</label>
+                    <button class="suggestion-btn" onclick="autoFillWish()">Gợi ý nhanh</button>
+                    <textarea id="inputMessage" class="form-control" placeholder="Nhập lời chúc ở đây..."></textarea>
+                </div>
+
+                <!-- Nút TẠO LINK QUAN TRỌNG -->
+                <button class="btn-share" onclick="generateLinkAndCopy()">
+                    <i class="fa-solid fa-link"></i> COPY LINK ĐỂ GỬI
                 </button>
+                
+                <div id="generated-link-box" class="link-box">
+                    <strong>Link thiệp của bạn:</strong><br>
+                    <span id="final-link-text" style="color: blue; text-decoration: underline;"></span>
+                    <div style="margin-top:5px; font-style:italic; color:#666;">(Đã copy! Hãy dán link này gửi cho bạn bè)</div>
+                </div>
             </div>
-            
-            <!-- Nút Lưu & Chia sẻ mới -->
-            <button class="btn-share" onclick="saveAndShare()">
-                <i class="fa-solid fa-link"></i> Lưu & Copy Link Thiệp
-            </button>
-            
-            <div style="margin-top: 10px; font-size: 0.8rem; color: #666; font-style: italic;">
-                *Bấm nút xanh ở trên để lấy link đã lưu nội dung gửi cho bạn bè.
-            </div>
-
-            <hr style="border: 0; border-top: 1px dashed #ffcccc; margin: 15px 0;">
-
-            <button class="btn-main" style="font-size: 1rem; padding: 10px; background: var(--primary-red); margin-bottom: 0;" onclick="submitWish()">
-                Gửi Lời Chúc (Demo)
-            </button>
         </div>
 
-        <div class="footer">
-            Design by <span>Minh Hoàng</span> | Tet 2026
-        </div>
+        <div class="footer">Design by Minh Hoàng | Tet 2026</div>
     </div>
 
-    <!-- Modal QR Code -->
+    <!-- Modal QR -->
     <div class="modal" id="qrModal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeQRModal()">&times;</span>
-            <h3 style="color: var(--primary-red); font-family: 'Playfair Display'; margin-bottom: 10px;">Lì Xì May Mắn</h3>
-            <p style="font-size: 0.9rem; color: #555;">Quét mã QR hoặc chuyển khoản nhé!</p>
-            
-            <img src="" alt="QR Code" id="qr-img" class="qr-image">
-            
+            <h3 style="color: var(--primary-red);">Lì Xì May Mắn</h3>
+            <img src="" id="qr-img" class="qr-image" alt="QR">
             <div class="bank-info">
+                <div class="bank-row"><span>Ngân hàng:</span><span class="bank-value" id="bank-name">MB</span></div>
                 <div class="bank-row">
-                    <span class="bank-label">Ngân hàng:</span>
-                    <span class="bank-value" id="bank-name">MB Bank</span>
+                    <span>Số TK:</span>
+                    <span><span class="bank-value" id="bank-number">...</span> <i class="fa-regular fa-copy" onclick="copyBank()" style="cursor:pointer;"></i></span>
                 </div>
-                <div class="bank-row">
-                    <span class="bank-label">Số tài khoản:</span>
-                    <div style="display: flex; align-items: center;">
-                        <span class="bank-value" id="bank-number">0000000000</span>
-                        <button class="copy-btn" onclick="copyToClipboard()"><i class="fa-regular fa-copy"></i></button>
-                    </div>
-                </div>
-                <div class="bank-row">
-                    <span class="bank-label">Chủ TK:</span>
-                    <span class="bank-value" id="account-holder">NGUYEN VAN A</span>
-                </div>
+                <div class="bank-row"><span>Chủ TK:</span><span class="bank-value" id="account-holder">...</span></div>
             </div>
-            <p style="margin-top: 15px; font-size: 0.8rem; color: #888; font-style: italic;">
-                "Một chút tấm lòng, cả năm may mắn!"
-            </p>
         </div>
     </div>
 
@@ -403,339 +317,215 @@
     <div class="modal" id="settingsModal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeSettings()">&times;</span>
-            <h3 style="color: var(--primary-red); margin-bottom: 15px;">Cài Đặt Ngân Hàng</h3>
-            <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">Điền thông tin nhận Lì Xì của chủ web.</p>
-            
+            <h3>Cài Đặt Của Bạn</h3>
+            <p style="font-size:0.8rem; margin-bottom:10px;">Nhập thông tin nhận tiền của bạn vào đây.</p>
             <div style="text-align: left;">
-                <label style="font-size: 0.8rem; font-weight: bold;">Tên Chủ Tài Khoản (Viết hoa không dấu):</label>
-                <input type="text" id="set-holder" class="settings-input" placeholder="NGUYEN MINH HOANG">
-
-                <label style="font-size: 0.8rem; font-weight: bold;">Tên Ngân Hàng:</label>
-                <input type="text" id="set-bank" class="settings-input" placeholder="Ví dụ: MB Bank, Vietcombank">
-
-                <label style="font-size: 0.8rem; font-weight: bold;">Số Tài Khoản:</label>
-                <input type="text" id="set-number" class="settings-input" placeholder="0123456789">
-
-                <!-- Phần cập nhật ảnh QR -->
-                <label style="font-size: 0.8rem; font-weight: bold;">Link Ảnh QR:</label>
-                <input type="text" id="set-qr" class="settings-input" placeholder="https://..." style="margin-bottom: 5px;">
-                
-                <div style="background: #f5f5f5; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.8rem;">
-                    <div style="margin-bottom: 8px;">
-                        <strong>Cách 1 (Khuyên dùng):</strong><br>
-                        <a href="https://postimages.org/" target="_blank" class="helper-link">Up ảnh lên web (Bấm vào đây)</a> rồi dán link vào ô trên.
-                    </div>
-                    <div>
-                        <strong>Cách 2 (Chỉ dùng thử):</strong><br>
-                        <input type="file" id="local-upload" accept="image/*" style="font-size: 0.8rem; margin-top: 5px;">
-                    </div>
-                </div>
+                <label style="font-size:0.8rem; font-weight:bold;">Chủ TK (Viết hoa):</label>
+                <input type="text" id="set-holder" class="settings-input">
+                <label style="font-size:0.8rem; font-weight:bold;">Ngân hàng:</label>
+                <input type="text" id="set-bank" class="settings-input">
+                <label style="font-size:0.8rem; font-weight:bold;">Số TK:</label>
+                <input type="text" id="set-number" class="settings-input">
+                <label style="font-size:0.8rem; font-weight:bold;">Link ảnh QR:</label>
+                <input type="text" id="set-qr" class="settings-input" placeholder="https://...">
             </div>
-
-            <button class="btn-main" onclick="generateMyLink()" style="font-size: 1rem; padding: 10px;">
-                Lưu Cài Đặt
-            </button>
+            <button class="btn-main" onclick="saveSettings()" style="margin-top:15px; font-size:1rem;">Lưu & Đóng</button>
         </div>
     </div>
 
     <div class="toast" id="toast">Thông báo</div>
 
     <script>
-        // ==========================================
-        // CẤU HÌNH MẶC ĐỊNH
-        // ==========================================
+        // Cấu hình mặc định
         let config = {
-            ownerName: "Bạn Hiền", // Tên mặc định người nhận
-            accountHolder: "NGUYEN MINH HOANG",
-            bankName: "MB Bank",
-            bankNumber: "0000000000",
-            qrUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ChucMungNamMoi", 
+            h: "NGUYEN MINH HOANG", b: "MB Bank", n: "0000000000",
+            qr: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ChucMungNamMoi",
             greetings: [
-                "Năm Bính Ngọ chúc bạn: Tiền vào cửa trước, vàng vào cửa sau, hai cái gặp nhau, chui vào két sắt.",
-                "Xuân này hơn hẳn mấy xuân qua. Phúc lộc đưa nhau đến từng nhà. Vài lời cung chúc tân niên mới. Vạn sự an khang vạn sự lành.",
-                "Chúc bạn năm Bính Ngọ: Vui vẻ như Chim Sẻ, khỏe mạnh như Đại Bàng, giàu sang như chim Phụng, làm lụng như chim Sâu, sống lâu như Đà Điểu.",
-                "Bính Ngọ vừa sang, hạnh phúc mênh mang, ý chí vững vàng, niềm vui rộn ràng, tiền bạc lai láng, sức khỏe cường tráng.",
-                "Mừng 2026: 12 tháng phú quý, 365 ngày phát tài, 8760 giờ sung túc, 525600 phút thành công, 31536000 giây vạn sự như ý.",
-                "Chúc mừng năm mới! Công danh sáng ngời, may mắn khắp nơi, đổ về tơi tới. Mã đáo thành công!",
-                "Đầu xuân năm mới chúc bình an. Chúc luôn tuổi trẻ chúc an khang. Chúc sang năm mới nhiều tài lộc. Công thành danh toại chúc vinh quang.",
-                "Tống cựu nghênh tân, vạn sự cát tường, toàn gia hạnh phúc."
-            ],
-            thankYouMessages: [
-                "Đã nhận tấm lòng! Ting ting đi cho tình thêm thắm thiết!",
-                "Cảm ơn nha! Chờ tiếng 'Ting' từ điện thoại nữa là đủ bộ.",
-                "Lời chúc hay quá! Quy đổi ra vật chất thì tuyệt vời hơn hihi.",
-                "Nhận lời chúc rồi nha! Giờ tới lượt lì xì nè!",
-                "Quý hóa quá! Năm mới phát tài nhé bạn tôi ơi!"
+                "Năm mới phát tài, tiền vào như nước!",
+                "Chúc bạn vạn sự như ý, tỷ sự như mơ.",
+                "Xuân Bính Ngọ, mã đáo thành công!",
+                "Sức khỏe vô biên, kiếm được nhiều tiền, đời sướng như tiên."
             ]
         };
 
-        // ==========================================
-        // LOGIC CHÍNH
-        // ==========================================
-
+        // --- KHỞI CHẠY ---
         document.addEventListener('DOMContentLoaded', () => {
-            checkUrlParams();
-            updateUI();
+            initApp();
             createFallingFlowers();
-            
-            // Nếu không có lời chúc trong URL thì mới random
-            if(!document.getElementById('senderMsg').value) {
-                const randomGreeting = config.greetings[Math.floor(Math.random() * config.greetings.length)];
-                document.getElementById('greeting-text').innerText = `"${randomGreeting}"`;
-            } else {
-                // Nếu có lời chúc từ URL, hiển thị lên chỗ quote luôn
-                document.getElementById('greeting-text').innerText = `"${document.getElementById('senderMsg').value}"`;
-            }
-            
-            // Lắng nghe sự kiện tải ảnh từ máy (local upload)
-            document.getElementById('local-upload').addEventListener('change', function(e) {
-                const file = e.target.files[0];
-                if (file) {
-                    const reader = new FileReader();
-                    reader.onload = function(evt) {
-                        config.qrUrl = evt.target.result; // Lưu Base64
-                        updateUI();
-                        // Reset input link online để tránh nhầm lẫn
-                        document.getElementById('set-qr').value = "";
-                        showToast("Đã tải ảnh lên! Hãy bấm Lưu Cài Đặt.");
-                        setTimeout(() => openQRModal(), 500);
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
         });
 
-        // --- SỬA LỖI MÃ HÓA & NẠP DỮ LIỆU ---
-        function checkUrlParams() {
+        function initApp() {
+            // 1. Lấy dữ liệu từ URL
             const urlParams = new URLSearchParams(window.location.search);
-            const data = urlParams.get('data');
-            if (data) {
+            const dataParam = urlParams.get('data');
+
+            // Mặc định hiện Edit Mode
+            let isViewMode = false;
+
+            if (dataParam) {
                 try {
-                    const decodedString = decodeURIComponent(escape(atob(data)));
-                    const decodedData = JSON.parse(decodedString);
-                    
-                    if(decodedData.h) config.accountHolder = decodedData.h;
-                    if(decodedData.b) config.bankName = decodedData.b;
-                    if(decodedData.num) config.bankNumber = decodedData.num;
-                    if(decodedData.qr) config.qrUrl = decodedData.qr;
-                    
-                    // --- QUAN TRỌNG: Tự động điền Tên người gửi & Lời chúc nếu có trong link ---
-                    if(decodedData.n) {
-                         config.ownerName = decodedData.n; // Tên người nhận
-                         document.getElementById('receiverNameInput').value = decodedData.n;
+                    // Giải mã dữ liệu
+                    // Encode flow: Object -> JSON -> URI Component -> Base64
+                    // Decode flow: Base64 -> URI Component -> JSON -> Object
+                    const jsonStr = decodeURIComponent(escape(atob(dataParam)));
+                    const data = JSON.parse(jsonStr);
+
+                    // Cập nhật config ngân hàng từ link
+                    if(data.h) config.h = data.h;
+                    if(data.b) config.b = data.b;
+                    if(data.n) config.n = data.n;
+                    if(data.qr) config.qr = data.qr;
+
+                    // Kiểm tra xem có dữ liệu tin nhắn không
+                    if (data.s && data.r && data.m) {
+                        isViewMode = true;
+                        // Điền dữ liệu vào VIEW MODE
+                        document.getElementById('view-receiver').innerText = data.r;
+                        document.getElementById('view-sender').innerText = data.s;
+                        document.getElementById('view-message').innerText = data.m;
+                        document.getElementById('view-owner-name').innerText = data.s; // Nút lì xì cho người gửi
+                    } else {
+                        // Nếu chỉ có info ngân hàng mà không có tin nhắn -> Edit Mode nhưng điền sẵn form
+                        if(data.r) document.getElementById('inputReceiver').value = data.r;
                     }
-                    if(decodedData.sn) document.getElementById('senderName').value = decodedData.sn;
-                    if(decodedData.m) document.getElementById('senderMsg').value = decodedData.m;
 
                 } catch (e) {
-                    console.error("Lỗi đọc dữ liệu URL", e);
+                    console.error("Lỗi giải mã:", e);
                 }
             }
-        }
 
-        function updateUI() {
-            document.getElementById('bank-name').innerText = config.bankName;
-            document.getElementById('bank-number').innerText = config.bankNumber;
-            document.getElementById('account-holder').innerText = config.accountHolder;
-            document.getElementById('qr-img').src = config.qrUrl;
-            // Chỉ cập nhật input nếu chưa có giá trị
-            if(!document.getElementById('receiverNameInput').value) {
-                document.getElementById('receiverNameInput').value = config.ownerName;
+            // 2. Cập nhật UI Ngân hàng
+            updateBankUI();
+
+            // 3. Hiển thị Mode phù hợp
+            if (isViewMode) {
+                document.getElementById('view-mode-area').classList.remove('hidden');
+                document.getElementById('edit-mode-area').classList.add('hidden');
+            } else {
+                document.getElementById('view-mode-area').classList.add('hidden');
+                document.getElementById('edit-mode-area').classList.remove('hidden');
+                // Random câu quote chơi chơi
+                const rand = config.greetings[Math.floor(Math.random() * config.greetings.length)];
+                document.getElementById('greeting-quote').innerText = `"${rand}"`;
             }
         }
 
-        function autoFillWish() {
-            const wishes = config.greetings;
-            const randomWish = wishes[Math.floor(Math.random() * wishes.length)];
-            const inputEl = document.getElementById('senderMsg');
-            inputEl.value = "";
-            let i = 0;
-            if (window.typeWriterInterval) clearInterval(window.typeWriterInterval);
-            window.typeWriterInterval = setInterval(() => {
-                if (i < randomWish.length) {
-                    inputEl.value += randomWish.charAt(i);
-                    i++;
-                } else {
-                    clearInterval(window.typeWriterInterval);
-                }
-            }, 20);
+        function updateBankUI() {
+            document.getElementById('account-holder').innerText = config.h;
+            document.getElementById('bank-name').innerText = config.b;
+            document.getElementById('bank-number').innerText = config.n;
+            document.getElementById('qr-img').src = config.qr;
+
+            // Điền vào settings form
+            document.getElementById('set-holder').value = config.h;
+            document.getElementById('set-bank').value = config.b;
+            document.getElementById('set-number').value = config.n;
+            document.getElementById('set-qr').value = config.qr.startsWith('data:') ? '' : config.qr;
         }
 
-        // --- HÀM TẠO LINK VÀ LƯU TRẠNG THÁI ---
-        function generateCurrentLink() {
-            // Lấy thông tin hiện tại trên Form
-            const receiver = document.getElementById('receiverNameInput').value || config.ownerName;
-            const sender = document.getElementById('senderName').value;
-            const msg = document.getElementById('senderMsg').value;
-            
-            // Nếu đang dùng ảnh base64 (local) quá dài thì cảnh báo
-            if (config.qrUrl.startsWith('data:') && config.qrUrl.length > 5000) {
-                 // Dùng tạm ảnh giữ chỗ để không lỗi link
-                 console.warn("Ảnh Base64 quá dài, không thể lưu vào URL");
-            }
+        // --- CHỨC NĂNG TẠO LINK (QUAN TRỌNG NHẤT) ---
+        function generateLinkAndCopy() {
+            const sender = document.getElementById('inputSender').value.trim();
+            const receiver = document.getElementById('inputReceiver').value.trim();
+            const msg = document.getElementById('inputMessage').value.trim();
 
-            const dataToSave = {
-                n: receiver,
-                h: config.accountHolder,
-                b: config.bankName,
-                num: config.bankNumber,
-                qr: config.qrUrl,
-                sn: sender,
-                m: msg
-            };
-            
-            const jsonString = JSON.stringify(dataToSave);
-            // Encode Base64
-            const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
-            const currentUrl = window.location.href.split('?')[0];
-            const finalLink = `${currentUrl}?data=${encodedData}`;
-            
-            return finalLink;
-        }
-
-        // --- NÚT: LƯU & COPY LINK THIỆP (MỚI) ---
-        function saveAndShare() {
-            const receiver = document.getElementById('receiverNameInput').value;
-            const sender = document.getElementById('senderName').value;
-            const msg = document.getElementById('senderMsg').value;
-
-            if(!receiver || !sender || !msg) {
-                showToast("Vui lòng điền đủ Tên và Lời chúc trước!");
+            if (!sender || !receiver || !msg) {
+                showToast("Vui lòng điền đủ tên và lời chúc!");
                 return;
             }
 
-            const finalLink = generateCurrentLink();
+            // Tạo object dữ liệu
+            const dataObj = {
+                h: config.h, b: config.b, n: config.n, qr: config.qr, // Ngân hàng
+                s: sender, r: receiver, m: msg // Tin nhắn
+            };
 
-            // Cập nhật thanh địa chỉ mà không reload trang
+            // Mã hóa an toàn (Hỗ trợ tiếng Việt tuyệt đối)
+            const jsonStr = JSON.stringify(dataObj);
+            const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
+            
+            // Tạo link
+            const baseUrl = window.location.href.split('?')[0];
+            const finalLink = `${baseUrl}?data=${encoded}`;
+
+            // 1. Cập nhật thanh địa chỉ (để nếu user copy thanh địa chỉ cũng đúng)
             window.history.pushState({}, '', finalLink);
-            
-            // Copy vào clipboard
-            navigator.clipboard.writeText(finalLink).then(() => {
-                showToast("Đã Copy Link! Gửi cho bạn bè ngay.");
-                alert(`Đã lưu lời chúc thành công!\n\nLink đã được copy vào bộ nhớ tạm.\nBạn hãy dán (Paste) link này gửi cho ${receiver} nhé!`);
-            }).catch(err => {
-                showToast("Lỗi copy. Hãy copy link trên thanh địa chỉ.");
-            });
+
+            // 2. Hiện link ra box
+            document.getElementById('generated-link-box').style.display = 'block';
+            document.getElementById('final-link-text').innerText = finalLink;
+
+            // 3. Copy clipboard
+            navigator.clipboard.writeText(finalLink)
+                .then(() => showToast("Đã COPY link! Gửi ngay cho bạn bè."))
+                .catch(() => showToast("Không tự copy được. Hãy copy link ở dưới!"));
         }
 
-        function openSettings() {
-            document.getElementById('settingsModal').classList.add('show');
-            document.getElementById('set-holder').value = config.accountHolder;
-            document.getElementById('set-bank').value = config.bankName;
-            document.getElementById('set-number').value = config.bankNumber;
+        function switchToEditMode() {
+            document.getElementById('view-mode-area').classList.add('hidden');
+            document.getElementById('edit-mode-area').classList.remove('hidden');
+            // Xóa dữ liệu cũ để nhập mới
+            document.getElementById('inputReceiver').value = "";
+            document.getElementById('inputMessage').value = "";
+            // Giữ lại tên người gửi cũ làm tên người nhận mới (gợi ý)
+            const oldSender = document.getElementById('view-sender').innerText;
+            if(oldSender) document.getElementById('inputSender').value = oldSender;
             
-            if (!config.qrUrl.startsWith('data:')) {
-                document.getElementById('set-qr').value = config.qrUrl;
-            } else {
-                document.getElementById('set-qr').value = ""; 
-            }
+            // Reset URL về trắng
+            const baseUrl = window.location.href.split('?')[0];
+            window.history.pushState({}, '', baseUrl);
         }
 
-        function closeSettings() {
-            document.getElementById('settingsModal').classList.remove('show');
-        }
-
-        function generateMyLink() {
-            // Lấy giá trị từ Settings
-            const inputQr = document.getElementById('set-qr').value.trim();
-            if(inputQr) config.qrUrl = inputQr;
-
-            config.accountHolder = document.getElementById('set-holder').value;
-            config.bankName = document.getElementById('set-bank').value;
-            config.bankNumber = document.getElementById('set-number').value;
-
-            // Tạo link mới
-            const finalLink = generateCurrentLink();
-            window.history.pushState({}, '', finalLink);
+        // --- CÁC HÀM TIỆN ÍCH ---
+        function openSettings() { document.getElementById('settingsModal').classList.add('show'); }
+        function closeSettings() { document.getElementById('settingsModal').classList.remove('show'); }
+        
+        function saveSettings() {
+            config.h = document.getElementById('set-holder').value;
+            config.b = document.getElementById('set-bank').value;
+            config.n = document.getElementById('set-number').value;
+            const qrInput = document.getElementById('set-qr').value;
+            if(qrInput) config.qr = qrInput;
             
-            updateUI();
+            updateBankUI();
             closeSettings();
-            showToast("Đã lưu cài đặt! Link trên thanh địa chỉ đã được cập nhật.");
+            showToast("Đã lưu thông tin ngân hàng!");
         }
 
         function openQRModal() { document.getElementById('qrModal').classList.add('show'); }
         function closeQRModal() { document.getElementById('qrModal').classList.remove('show'); }
-        
-        window.onclick = function(event) {
-            const modalQR = document.getElementById('qrModal');
-            const modalSet = document.getElementById('settingsModal');
-            if (event.target == modalQR) closeQRModal();
-            if (event.target == modalSet) closeSettings();
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg; t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
         }
 
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.innerText = message;
-            toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 4000);
+        function copyBank() {
+            navigator.clipboard.writeText(config.n).then(() => showToast("Đã copy số tài khoản!"));
         }
 
-        function copyToClipboard() {
-            navigator.clipboard.writeText(config.bankNumber).then(() => showToast(`Đã copy STK: ${config.bankNumber}`));
+        function autoFillWish() {
+            const rand = config.greetings[Math.floor(Math.random() * config.greetings.length)];
+            document.getElementById('inputMessage').value = rand;
         }
 
-        function submitWish() {
-            const name = document.getElementById('senderName').value;
-            const receiver = document.getElementById('receiverNameInput').value;
-            const msg = document.getElementById('senderMsg').value;
-            if (!name || !msg) { showToast("Nhập tên và lời chúc đi bạn ơi!"); return; }
-            
-            // Cập nhật Link khi bấm gửi luôn để chắc chắn
-            const finalLink = generateCurrentLink();
-            window.history.pushState({}, '', finalLink);
-
-            fireConfetti();
-            const randomThanks = config.thankYouMessages[Math.floor(Math.random() * config.thankYouMessages.length)];
-            setTimeout(() => {
-                alert(`Gửi lời chúc thành công!\n\n${receiver} nhắn: "${randomThanks}"\n\n(Lưu ý: Bạn hãy dùng nút 'Lưu & Copy Link' để gửi link này cho bạn bè nhé)`);
-                openQRModal();
-            }, 800);
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('qrModal')) closeQRModal();
+            if (e.target == document.getElementById('settingsModal')) closeSettings();
         }
 
         function createFallingFlowers() {
             const container = document.getElementById('falling-container');
-            const colors = ['#FFD700', '#FFC0CB', '#FFFFFF'];
-            for (let i = 0; i < 30; i++) {
-                const flower = document.createElement('div');
-                flower.classList.add('flower');
-                flower.style.left = Math.random() * 100 + 'vw';
-                flower.style.animationDuration = Math.random() * 3 + 5 + 's';
-                flower.style.animationDelay = Math.random() * 5 + 's';
-                flower.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                container.appendChild(flower);
+            for (let i = 0; i < 20; i++) {
+                const f = document.createElement('div');
+                f.classList.add('flower');
+                f.style.left = Math.random() * 100 + 'vw';
+                f.style.animationDuration = Math.random() * 3 + 5 + 's';
+                f.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(f);
             }
         }
-
-        function fireConfetti() {
-            const canvas = document.getElementById('confetti-canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-            const pieces = [];
-            for (let i = 0; i < 150; i++) {
-                pieces.push({
-                    x: Math.random() * canvas.width, y: Math.random() * canvas.height - canvas.height,
-                    rotation: Math.random() * 360, color: ['#f00', '#0f0', '#00f', '#ff0', '#0ff'][Math.floor(Math.random() * 5)],
-                    size: Math.random() * 10 + 5, speed: Math.random() * 5 + 2
-                });
-            }
-            function update() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                let activePieces = 0;
-                pieces.forEach(p => {
-                    p.y += p.speed; p.rotation += 2;
-                    if (p.y < canvas.height) activePieces++;
-                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation * Math.PI / 180);
-                    ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size); ctx.restore();
-                });
-                if (activePieces > 0) requestAnimationFrame(update);
-                else ctx.clearRect(0, 0, canvas.width, canvas.height);
-            }
-            update();
-        }
-        window.addEventListener('resize', () => {
-            const canvas = document.getElementById('confetti-canvas');
-            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-        });
     </script>
 </body>
 </html>

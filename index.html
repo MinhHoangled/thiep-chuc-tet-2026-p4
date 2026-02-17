@@ -511,8 +511,6 @@
             const data = urlParams.get('data');
             if (data) {
                 try {
-                    // CŨ: JSON.parse(atob(data)) -> Gây lỗi font
-                    // MỚI: Thêm decodeURIComponent(escape(...)) để dịch đúng Tiếng Việt
                     const decodedString = decodeURIComponent(escape(atob(data)));
                     const decodedData = JSON.parse(decodedString);
                     
@@ -521,6 +519,11 @@
                     if(decodedData.b) config.bankName = decodedData.b;
                     if(decodedData.num) config.bankNumber = decodedData.num;
                     if(decodedData.qr) config.qrUrl = decodedData.qr;
+                    
+                    // --- MỚI: Tự động điền Tên người gửi & Lời chúc nếu có trong link ---
+                    if(decodedData.sn) document.getElementById('senderName').value = decodedData.sn;
+                    if(decodedData.m) document.getElementById('senderMsg').value = decodedData.m;
+
                 } catch (e) {
                     console.error("Lỗi đọc dữ liệu URL", e);
                 }
@@ -554,7 +557,12 @@
 
         function openSettings() {
             document.getElementById('settingsModal').classList.add('show');
-            document.getElementById('set-name').value = config.ownerName;
+            
+            // --- MỚI: Đồng bộ Tên người nhận hiện tại vào Cài Đặt ---
+            // Để đảm bảo những gì bạn thấy ở ngoài cũng là những gì được lưu
+            const currentReceiver = document.getElementById('receiverNameInput').value;
+            document.getElementById('set-name').value = currentReceiver ? currentReceiver : config.ownerName;
+
             document.getElementById('set-holder').value = config.accountHolder;
             document.getElementById('set-bank').value = config.bankName;
             document.getElementById('set-number').value = config.bankNumber;
@@ -584,11 +592,14 @@
             const finalQr = inputQr ? inputQr : config.qrUrl;
 
             const newData = {
-                n: document.getElementById('set-name').value,
+                n: document.getElementById('set-name').value, // Tên người nhận
                 h: document.getElementById('set-holder').value,
                 b: document.getElementById('set-bank').value,
                 num: document.getElementById('set-number').value,
-                qr: finalQr
+                qr: finalQr,
+                // --- MỚI: Lưu thêm Tên người gửi & Lời chúc ---
+                sn: document.getElementById('senderName').value,
+                m: document.getElementById('senderMsg').value
             };
             
             const jsonString = JSON.stringify(newData);

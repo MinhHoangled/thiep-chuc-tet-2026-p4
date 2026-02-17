@@ -22,6 +22,7 @@
             --text-color: #333;
             --white: #ffffff;
             --overlay-bg: rgba(0, 0, 0, 0.85);
+            --success-green: #28a745;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,13 +37,9 @@
             align-items: center;
             overflow-x: hidden;
             position: relative;
-            
-            /* --- CẢI THIỆN ĐỘ NÉT CỦA CHỮ (New) --- */
-            -webkit-font-smoothing: antialiased; /* Làm mịn chữ trên iOS/Mac */
+            -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility; /* Tối ưu hiển thị văn bản */
-            
-            /* Chống rung khi cuộn trên mobile */
+            text-rendering: optimizeLegibility;
             -webkit-overflow-scrolling: touch; 
         }
 
@@ -96,6 +93,7 @@
             border: 2px solid var(--gold);
             position: relative; z-index: 10;
             color: var(--text-color);
+            margin-top: 20px; margin-bottom: 20px;
         }
 
         @media (max-width: 360px) {
@@ -118,7 +116,7 @@
             text-transform: uppercase;
             font-weight: 900;
             text-shadow: 1px 1px 0px var(--gold);
-            letter-spacing: 0.5px; /* Tăng khoảng cách chữ nhẹ để thoáng hơn */
+            letter-spacing: 0.5px;
         }
 
         .sub-title {
@@ -158,11 +156,23 @@
             transition: transform 0.2s, box-shadow 0.2s;
             width: 100%; font-family: 'Playfair Display', serif;
             text-transform: uppercase; letter-spacing: 1px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             -webkit-appearance: none;
         }
         .btn-main:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(217, 4, 41, 0.6); }
         .btn-main:active { transform: translateY(1px); }
+
+        /* Nút copy link chia sẻ */
+        .btn-share {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            color: white; border: none;
+            padding: 12px 20px; font-size: 1rem; font-weight: bold;
+            border-radius: 50px; cursor: pointer;
+            width: 100%; margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(0, 128, 0, 0.3);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+        }
+        .btn-share:hover { filter: brightness(1.1); }
 
         .sender-form {
             background: #fff0f0; padding: 15px;
@@ -172,50 +182,31 @@
         .form-group { margin-bottom: 10px; text-align: left; position: relative; }
         .form-group label {
             display: block; font-size: 0.9rem; color: var(--primary-red);
-            font-weight: 700; /* Đậm hơn một chút */
+            font-weight: 700;
             margin-bottom: 5px;
         }
         
-        /* QUAN TRỌNG: Fix lỗi font và zoom trên iPhone */
         .form-control {
-            width: 100%; 
-            padding: 12px; /* Tăng padding để nhìn thoáng hơn */
+            width: 100%; padding: 12px;
             border: 1px solid #ddd;
-            border-radius: 8px; /* Bo góc mềm mại hơn */
-            font-family: inherit; 
-            font-size: 16px; 
-            font-weight: 500; /* Chữ nhập vào đậm hơn chút cho dễ đọc */
-            color: #333;
-            -webkit-appearance: none; 
-            -moz-appearance: none;
-            appearance: none;
+            border-radius: 8px;
+            font-family: inherit; font-size: 16px; font-weight: 500; color: #333;
+            -webkit-appearance: none; -moz-appearance: none; appearance: none;
         }
         .form-control:focus { outline: none; border-color: var(--primary-red); background: #fff; }
 
         textarea#senderMsg {
-            resize: vertical; 
-            min-height: 80px; 
-            padding-bottom: 35px;
+            resize: vertical; min-height: 80px; padding-bottom: 35px;
             font-family: inherit;
         }
 
         .suggestion-btn {
-            position: absolute;
-            right: 8px;
-            bottom: 8px; 
-            top: auto;   
-            background: var(--gold);
-            color: var(--primary-red);
-            border: none;
-            border-radius: 5px;
-            padding: 4px 10px;
-            font-size: 0.75rem;
-            cursor: pointer;
-            font-weight: bold;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            z-index: 5;
-            opacity: 0.9;
-            font-family: inherit;
+            position: absolute; right: 8px; bottom: 8px; top: auto;   
+            background: var(--gold); color: var(--primary-red);
+            border: none; border-radius: 5px; padding: 4px 10px;
+            font-size: 0.75rem; cursor: pointer; font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 5;
+            opacity: 0.9; font-family: inherit;
         }
         .suggestion-btn:hover { background: #ffec8b; opacity: 1; }
 
@@ -234,8 +225,7 @@
             position: relative; transform: scale(0.7);
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             border: 4px solid var(--gold);
-            max-height: 90vh;
-            overflow-y: auto;
+            max-height: 90vh; overflow-y: auto;
         }
         .modal.show .modal-content { transform: scale(1); }
         .close-btn {
@@ -262,15 +252,15 @@
         .settings-input {
             width: 100%; padding: 10px; margin-bottom: 10px;
             border: 1px solid #ccc; border-radius: 5px;
-            font-family: inherit;
-            font-size: 16px;
+            font-family: inherit; font-size: 16px;
             -webkit-appearance: none;
         }
         .link-output {
-            background: #eee; padding: 10px;
+            background: #e8f5e9; padding: 10px;
             word-break: break-all; font-size: 0.85rem;
             border-radius: 5px; margin-top: 10px;
-            display: none; border: 1px solid var(--gold);
+            display: none; border: 1px solid var(--success-green);
+            color: #2e7d32;
         }
         
         .helper-link {
@@ -287,11 +277,10 @@
 
         .toast {
             position: fixed; bottom: 20px; left: 50%;
-            transform: translateX(-50%); background: rgba(0,0,0,0.8);
-            color: white; padding: 10px 20px; border-radius: 30px;
+            transform: translateX(-50%); background: rgba(0,0,0,0.85);
+            color: white; padding: 12px 25px; border-radius: 30px;
             z-index: 200; display: none; animation: slideUp 0.3s ease;
-            white-space: nowrap; 
-            font-weight: 500;
+            white-space: nowrap; font-weight: 500; text-align: center;
         }
         @keyframes slideUp { from { bottom: -50px; } to { bottom: 20px; } }
 
@@ -301,8 +290,6 @@
         }
         .footer { margin-top: 20px; font-size: 0.8rem; color: #888; }
         
-        #owner-display-name { color: var(--primary-red); font-weight: bold; }
-
         @media (max-width: 480px) {
             h1 { font-size: 1.5rem; }
             .sub-title { font-size: 1.8rem; }
@@ -337,26 +324,41 @@
         </button>
 
         <div class="sender-form">
+            <h3 style="color: var(--primary-red); margin-bottom: 10px; font-size: 1.1rem; border-bottom: 1px solid #ffcccc; padding-bottom: 5px;">
+                <i class="fa-solid fa-pen-nib"></i> Viết lời chúc
+            </h3>
+            
             <div class="form-group">
-                <label>Người nhận:</label>
-                <!-- Thêm autocomplete để tiện điền -->
-                <input type="text" id="receiverNameInput" class="form-control" placeholder="Nhập tên người nhận..." autocomplete="off">
+                <label>Người nhận (Bạn muốn gửi cho ai?):</label>
+                <input type="text" id="receiverNameInput" class="form-control" placeholder="Ví dụ: Bạn Lan, Vợ yêu..." autocomplete="off">
             </div>
 
             <div class="form-group">
-                <label>Người gửi:</label>
-                <input type="text" id="senderName" class="form-control" placeholder="Nhập tên người gửi..." autocomplete="name">
+                <label>Người gửi (Tên của bạn):</label>
+                <input type="text" id="senderName" class="form-control" placeholder="Nhập tên của bạn..." autocomplete="name">
             </div>
 
             <div class="form-group">
-                <label>Lời chúc tới gia chủ:</label>
+                <label>Lời chúc:</label>
                 <textarea id="senderMsg" class="form-control" rows="3" placeholder="Nhập lời chúc..."></textarea>
                 <button class="suggestion-btn" onclick="autoFillWish()" title="Tự động tạo lời chúc">
                     <i class="fa-solid fa-wand-magic-sparkles"></i> Gợi ý
                 </button>
             </div>
-            <button class="btn-main" style="font-size: 1rem; padding: 10px;" onclick="submitWish()">
-                Gửi Lời Chúc
+            
+            <!-- Nút Lưu & Chia sẻ mới -->
+            <button class="btn-share" onclick="saveAndShare()">
+                <i class="fa-solid fa-link"></i> Lưu & Copy Link Thiệp
+            </button>
+            
+            <div style="margin-top: 10px; font-size: 0.8rem; color: #666; font-style: italic;">
+                *Bấm nút xanh ở trên để lấy link đã lưu nội dung gửi cho bạn bè.
+            </div>
+
+            <hr style="border: 0; border-top: 1px dashed #ffcccc; margin: 15px 0;">
+
+            <button class="btn-main" style="font-size: 1rem; padding: 10px; background: var(--primary-red); margin-bottom: 0;" onclick="submitWish()">
+                Gửi Lời Chúc (Demo)
             </button>
         </div>
 
@@ -401,13 +403,10 @@
     <div class="modal" id="settingsModal">
         <div class="modal-content">
             <span class="close-btn" onclick="closeSettings()">&times;</span>
-            <h3 style="color: var(--primary-red); margin-bottom: 15px;">Tạo Trang Lì Xì Của Bạn</h3>
-            <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">Nhập thông tin của bạn, sau đó bấm "Tạo Link" để gửi cho bạn bè.</p>
+            <h3 style="color: var(--primary-red); margin-bottom: 15px;">Cài Đặt Ngân Hàng</h3>
+            <p style="font-size: 0.8rem; color: #666; margin-bottom: 15px;">Điền thông tin nhận Lì Xì của chủ web.</p>
             
             <div style="text-align: left;">
-                <label style="font-size: 0.8rem; font-weight: bold;">Tên hiển thị (Người nhận):</label>
-                <input type="text" id="set-name" class="settings-input" placeholder="Ví dụ: Minh Hoàng">
-
                 <label style="font-size: 0.8rem; font-weight: bold;">Tên Chủ Tài Khoản (Viết hoa không dấu):</label>
                 <input type="text" id="set-holder" class="settings-input" placeholder="NGUYEN MINH HOANG">
 
@@ -423,24 +422,19 @@
                 
                 <div style="background: #f5f5f5; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-size: 0.8rem;">
                     <div style="margin-bottom: 8px;">
-                        <strong>Cách 1 (Khuyên dùng để chia sẻ):</strong><br>
-                        <a href="https://postimages.org/" target="_blank" class="helper-link">Bấm vào đây để up ảnh lấy link online</a>.
+                        <strong>Cách 1 (Khuyên dùng):</strong><br>
+                        <a href="https://postimages.org/" target="_blank" class="helper-link">Up ảnh lên web (Bấm vào đây)</a> rồi dán link vào ô trên.
                     </div>
                     <div>
-                        <strong>Cách 2 (Chỉ xem trước trên máy này):</strong><br>
+                        <strong>Cách 2 (Chỉ dùng thử):</strong><br>
                         <input type="file" id="local-upload" accept="image/*" style="font-size: 0.8rem; margin-top: 5px;">
                     </div>
                 </div>
             </div>
 
             <button class="btn-main" onclick="generateMyLink()" style="font-size: 1rem; padding: 10px;">
-                Tạo Link & Copy
+                Lưu Cài Đặt
             </button>
-
-            <div id="generated-link-area" class="link-output">
-                Link của bạn: <br>
-                <a id="final-link" href="#" target="_blank" style="color: blue;"></a>
-            </div>
         </div>
     </div>
 
@@ -451,9 +445,9 @@
         // CẤU HÌNH MẶC ĐỊNH
         // ==========================================
         let config = {
-            ownerName: "Minh Hoàng",
+            ownerName: "Bạn Hiền", // Tên mặc định người nhận
             accountHolder: "NGUYEN MINH HOANG",
-            bankName: "Ngân Hàng Mẫu",
+            bankName: "MB Bank",
             bankNumber: "0000000000",
             qrUrl: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ChucMungNamMoi", 
             greetings: [
@@ -483,8 +477,15 @@
             checkUrlParams();
             updateUI();
             createFallingFlowers();
-            const randomGreeting = config.greetings[Math.floor(Math.random() * config.greetings.length)];
-            document.getElementById('greeting-text').innerText = `"${randomGreeting}"`;
+            
+            // Nếu không có lời chúc trong URL thì mới random
+            if(!document.getElementById('senderMsg').value) {
+                const randomGreeting = config.greetings[Math.floor(Math.random() * config.greetings.length)];
+                document.getElementById('greeting-text').innerText = `"${randomGreeting}"`;
+            } else {
+                // Nếu có lời chúc từ URL, hiển thị lên chỗ quote luôn
+                document.getElementById('greeting-text').innerText = `"${document.getElementById('senderMsg').value}"`;
+            }
             
             // Lắng nghe sự kiện tải ảnh từ máy (local upload)
             document.getElementById('local-upload').addEventListener('change', function(e) {
@@ -496,8 +497,7 @@
                         updateUI();
                         // Reset input link online để tránh nhầm lẫn
                         document.getElementById('set-qr').value = "";
-                        showToast("Đã tải ảnh lên! Lưu ý: Ảnh này chỉ hiện trên máy bạn.");
-                        // Mở QR Modal cho người dùng xem thử kết quả
+                        showToast("Đã tải ảnh lên! Hãy bấm Lưu Cài Đặt.");
                         setTimeout(() => openQRModal(), 500);
                     };
                     reader.readAsDataURL(file);
@@ -514,13 +514,16 @@
                     const decodedString = decodeURIComponent(escape(atob(data)));
                     const decodedData = JSON.parse(decodedString);
                     
-                    if(decodedData.n) config.ownerName = decodedData.n;
                     if(decodedData.h) config.accountHolder = decodedData.h;
                     if(decodedData.b) config.bankName = decodedData.b;
                     if(decodedData.num) config.bankNumber = decodedData.num;
                     if(decodedData.qr) config.qrUrl = decodedData.qr;
                     
-                    // --- MỚI: Tự động điền Tên người gửi & Lời chúc nếu có trong link ---
+                    // --- QUAN TRỌNG: Tự động điền Tên người gửi & Lời chúc nếu có trong link ---
+                    if(decodedData.n) {
+                         config.ownerName = decodedData.n; // Tên người nhận
+                         document.getElementById('receiverNameInput').value = decodedData.n;
+                    }
                     if(decodedData.sn) document.getElementById('senderName').value = decodedData.sn;
                     if(decodedData.m) document.getElementById('senderMsg').value = decodedData.m;
 
@@ -535,7 +538,10 @@
             document.getElementById('bank-number').innerText = config.bankNumber;
             document.getElementById('account-holder').innerText = config.accountHolder;
             document.getElementById('qr-img').src = config.qrUrl;
-            document.getElementById('receiverNameInput').value = config.ownerName;
+            // Chỉ cập nhật input nếu chưa có giá trị
+            if(!document.getElementById('receiverNameInput').value) {
+                document.getElementById('receiverNameInput').value = config.ownerName;
+            }
         }
 
         function autoFillWish() {
@@ -555,80 +561,96 @@
             }, 20);
         }
 
+        // --- HÀM TẠO LINK VÀ LƯU TRẠNG THÁI ---
+        function generateCurrentLink() {
+            // Lấy thông tin hiện tại trên Form
+            const receiver = document.getElementById('receiverNameInput').value || config.ownerName;
+            const sender = document.getElementById('senderName').value;
+            const msg = document.getElementById('senderMsg').value;
+            
+            // Nếu đang dùng ảnh base64 (local) quá dài thì cảnh báo
+            if (config.qrUrl.startsWith('data:') && config.qrUrl.length > 5000) {
+                 // Dùng tạm ảnh giữ chỗ để không lỗi link
+                 console.warn("Ảnh Base64 quá dài, không thể lưu vào URL");
+            }
+
+            const dataToSave = {
+                n: receiver,
+                h: config.accountHolder,
+                b: config.bankName,
+                num: config.bankNumber,
+                qr: config.qrUrl,
+                sn: sender,
+                m: msg
+            };
+            
+            const jsonString = JSON.stringify(dataToSave);
+            // Encode Base64
+            const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
+            const currentUrl = window.location.href.split('?')[0];
+            const finalLink = `${currentUrl}?data=${encodedData}`;
+            
+            return finalLink;
+        }
+
+        // --- NÚT: LƯU & COPY LINK THIỆP (MỚI) ---
+        function saveAndShare() {
+            const receiver = document.getElementById('receiverNameInput').value;
+            const sender = document.getElementById('senderName').value;
+            const msg = document.getElementById('senderMsg').value;
+
+            if(!receiver || !sender || !msg) {
+                showToast("Vui lòng điền đủ Tên và Lời chúc trước!");
+                return;
+            }
+
+            const finalLink = generateCurrentLink();
+
+            // Cập nhật thanh địa chỉ mà không reload trang
+            window.history.pushState({}, '', finalLink);
+            
+            // Copy vào clipboard
+            navigator.clipboard.writeText(finalLink).then(() => {
+                showToast("Đã Copy Link! Gửi cho bạn bè ngay.");
+                alert(`Đã lưu lời chúc thành công!\n\nLink đã được copy vào bộ nhớ tạm.\nBạn hãy dán (Paste) link này gửi cho ${receiver} nhé!`);
+            }).catch(err => {
+                showToast("Lỗi copy. Hãy copy link trên thanh địa chỉ.");
+            });
+        }
+
         function openSettings() {
             document.getElementById('settingsModal').classList.add('show');
-            
-            // --- MỚI: Đồng bộ Tên người nhận hiện tại vào Cài Đặt ---
-            // Để đảm bảo những gì bạn thấy ở ngoài cũng là những gì được lưu
-            const currentReceiver = document.getElementById('receiverNameInput').value;
-            document.getElementById('set-name').value = currentReceiver ? currentReceiver : config.ownerName;
-
             document.getElementById('set-holder').value = config.accountHolder;
             document.getElementById('set-bank').value = config.bankName;
             document.getElementById('set-number').value = config.bankNumber;
             
-            // Nếu QR hiện tại không phải base64 (tức là link online), hiển thị vào ô input
             if (!config.qrUrl.startsWith('data:')) {
                 document.getElementById('set-qr').value = config.qrUrl;
             } else {
-                document.getElementById('set-qr').value = ""; // Không hiện base64 vì quá dài
+                document.getElementById('set-qr').value = ""; 
             }
         }
 
         function closeSettings() {
             document.getElementById('settingsModal').classList.remove('show');
-            document.getElementById('generated-link-area').style.display = 'none';
         }
 
         function generateMyLink() {
-            // Kiểm tra xem người dùng có đang dùng ảnh Base64 (local) không
-            if (config.qrUrl.startsWith('data:')) {
-                alert("Lưu ý quan trọng:\n\nBạn đang dùng ảnh tải trực tiếp từ máy (file ảnh này quá lớn để tạo đường link).\n\nĐể chia sẻ cho bạn bè, vui lòng dùng Cách 1: Up ảnh lên web (như postimages.org) sau đó dán link ảnh vào ô 'Link Ảnh QR'.");
-                return; // Dừng tạo link để tránh lỗi
-            }
-
-            // Lấy giá trị từ các ô input (ưu tiên) hoặc config hiện tại
+            // Lấy giá trị từ Settings
             const inputQr = document.getElementById('set-qr').value.trim();
-            const finalQr = inputQr ? inputQr : config.qrUrl;
+            if(inputQr) config.qrUrl = inputQr;
 
-            const newData = {
-                n: document.getElementById('set-name').value, // Tên người nhận
-                h: document.getElementById('set-holder').value,
-                b: document.getElementById('set-bank').value,
-                num: document.getElementById('set-number').value,
-                qr: finalQr,
-                // --- MỚI: Lưu thêm Tên người gửi & Lời chúc ---
-                sn: document.getElementById('senderName').value,
-                m: document.getElementById('senderMsg').value
-            };
-            
-            const jsonString = JSON.stringify(newData);
-            // Mã hóa đúng chuẩn UTF-8 để không bị lỗi font
-            const encodedData = btoa(unescape(encodeURIComponent(jsonString)));
-            const currentUrl = window.location.href.split('?')[0];
-            const finalLink = `${currentUrl}?data=${encodedData}`;
+            config.accountHolder = document.getElementById('set-holder').value;
+            config.bankName = document.getElementById('set-bank').value;
+            config.bankNumber = document.getElementById('set-number').value;
 
-            // --- TỰ ĐỘNG CẬP NHẬT LINK TRÊN THANH ĐỊA CHỈ (FIX LỖI QUAN TRỌNG) ---
+            // Tạo link mới
+            const finalLink = generateCurrentLink();
             window.history.pushState({}, '', finalLink);
-
-            const linkArea = document.getElementById('generated-link-area');
-            const linkText = document.getElementById('final-link');
             
-            linkArea.style.display = 'block';
-            linkText.href = finalLink;
-            linkText.innerText = finalLink;
-
-            navigator.clipboard.writeText(finalLink).then(() => {
-                showToast("Đã tạo và copy link! Gửi ngay cho bạn bè nào.");
-            });
-            
-            // Cập nhật giao diện preview luôn
-            config.ownerName = newData.n;
-            config.accountHolder = newData.h;
-            config.bankName = newData.b;
-            config.bankNumber = newData.num;
-            config.qrUrl = newData.qr;
             updateUI();
+            closeSettings();
+            showToast("Đã lưu cài đặt! Link trên thanh địa chỉ đã được cập nhật.");
         }
 
         function openQRModal() { document.getElementById('qrModal').classList.add('show'); }
@@ -645,7 +667,7 @@
             const toast = document.getElementById('toast');
             toast.innerText = message;
             toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+            setTimeout(() => { toast.style.display = 'none'; }, 4000);
         }
 
         function copyToClipboard() {
@@ -657,10 +679,15 @@
             const receiver = document.getElementById('receiverNameInput').value;
             const msg = document.getElementById('senderMsg').value;
             if (!name || !msg) { showToast("Nhập tên và lời chúc đi bạn ơi!"); return; }
+            
+            // Cập nhật Link khi bấm gửi luôn để chắc chắn
+            const finalLink = generateCurrentLink();
+            window.history.pushState({}, '', finalLink);
+
             fireConfetti();
             const randomThanks = config.thankYouMessages[Math.floor(Math.random() * config.thankYouMessages.length)];
             setTimeout(() => {
-                alert(`Gửi lời chúc thành công!\n\n${receiver} nhắn: "${randomThanks}"`);
+                alert(`Gửi lời chúc thành công!\n\n${receiver} nhắn: "${randomThanks}"\n\n(Lưu ý: Bạn hãy dùng nút 'Lưu & Copy Link' để gửi link này cho bạn bè nhé)`);
                 openQRModal();
             }, 800);
         }

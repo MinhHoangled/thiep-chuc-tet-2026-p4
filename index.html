@@ -122,9 +122,11 @@
         .msg-to { font-size: 0.9rem; color: #666; font-style: italic; margin-bottom: 5px; text-align: left; }
         .msg-content { 
             font-family: 'Dancing Script', cursive; 
-            font-size: 1.6rem; color: var(--primary-red); 
-            line-height: 1.4; margin: 15px 0;
+            font-size: 1.5rem; color: var(--primary-red); 
+            line-height: 1.5; margin: 15px 0;
             font-weight: bold;
+            text-align: justify; /* Căn đều cho đẹp với văn bản dài */
+            text-align-last: center;
         }
         .msg-from { font-size: 1rem; color: #333; font-weight: bold; text-align: right; margin-top: 10px; }
 
@@ -338,14 +340,23 @@
     <script>
         // Cấu hình mặc định
         let config = {
-            h: "NGUYEN MINH HOANG", b: "MB Bank", n: "0000000000",
-            qr: "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=ChucMungNamMoi",
+            h: "DO MINH HOANG", 
+            b: "Vietcombank", 
+            n: "0851000033621",
+            qr: "https://img.vietqr.io/image/Vietcombank-0851000033621-compact.jpg?amount=&addInfo=Li%20Xi%20Tet%202026&accountName=DO%20MINH%20HOANG",
             greetings: [
                 "Năm mới phát tài, tiền vào như nước!",
                 "Chúc bạn vạn sự như ý, tỷ sự như mơ.",
                 "Xuân Bính Ngọ, mã đáo thành công!",
                 "Sức khỏe vô biên, kiếm được nhiều tiền, đời sướng như tiên."
             ]
+        };
+
+        // --- DỮ LIỆU CỐ ĐỊNH CỦA BẠN (Đã chỉnh lại theo style hài hước mới) ---
+        const MY_DATA = {
+            sender: "Minh Hoàng",
+            receiver: "Hồng Duyên",
+            message: "Chào em, năm mới Bính Ngọ 2026, anh chúc Duyên luôn xinh đẹp, rạng rỡ và thật hạnh phúc nhé! 🌸\n\nChúc em một năm công việc thuận lợi, tiền tài rủng rỉnh, giàu sang phú quý. Mà nhắc đến tiền, anh chỉ có một ước mơ nhỏ nhoi là đầu năm được Duyên 'ném' cho vài triệu vào mặt để lấy may thôi =))\n\nĐùa chút thôi, chúc em năm mới vạn sự như ý. Hy vọng sớm có dịp gặp em! ✨"
         };
 
         // --- KHỞI CHẠY ---
@@ -359,39 +370,36 @@
             const urlParams = new URLSearchParams(window.location.search);
             const dataParam = urlParams.get('data');
 
-            // Mặc định hiện Edit Mode
             let isViewMode = false;
 
             if (dataParam) {
                 try {
-                    // Giải mã dữ liệu
-                    // Encode flow: Object -> JSON -> URI Component -> Base64
-                    // Decode flow: Base64 -> URI Component -> JSON -> Object
                     const jsonStr = decodeURIComponent(escape(atob(dataParam)));
                     const data = JSON.parse(jsonStr);
 
-                    // Cập nhật config ngân hàng từ link
                     if(data.h) config.h = data.h;
                     if(data.b) config.b = data.b;
                     if(data.n) config.n = data.n;
                     if(data.qr) config.qr = data.qr;
 
-                    // Kiểm tra xem có dữ liệu tin nhắn không
                     if (data.s && data.r && data.m) {
                         isViewMode = true;
-                        // Điền dữ liệu vào VIEW MODE
-                        document.getElementById('view-receiver').innerText = data.r;
-                        document.getElementById('view-sender').innerText = data.s;
-                        document.getElementById('view-message').innerText = data.m;
-                        document.getElementById('view-owner-name').innerText = data.s; // Nút lì xì cho người gửi
-                    } else {
-                        // Nếu chỉ có info ngân hàng mà không có tin nhắn -> Edit Mode nhưng điền sẵn form
-                        if(data.r) document.getElementById('inputReceiver').value = data.r;
+                        displayViewMode(data.r, data.s, data.m);
+                    } else if(data.r) {
+                        document.getElementById('inputReceiver').value = data.r;
                     }
 
                 } catch (e) {
                     console.error("Lỗi giải mã:", e);
                 }
+            } else {
+                // Mặc định hiện lời chúc hài hước của bạn
+                isViewMode = true;
+                displayViewMode(MY_DATA.receiver, MY_DATA.sender, MY_DATA.message);
+                
+                document.getElementById('inputSender').value = MY_DATA.sender;
+                document.getElementById('inputReceiver').value = MY_DATA.receiver;
+                document.getElementById('inputMessage').value = MY_DATA.message;
             }
 
             // 2. Cập nhật UI Ngân hàng
@@ -404,10 +412,16 @@
             } else {
                 document.getElementById('view-mode-area').classList.add('hidden');
                 document.getElementById('edit-mode-area').classList.remove('hidden');
-                // Random câu quote chơi chơi
                 const rand = config.greetings[Math.floor(Math.random() * config.greetings.length)];
                 document.getElementById('greeting-quote').innerText = `"${rand}"`;
             }
+        }
+
+        function displayViewMode(receiver, sender, message) {
+            document.getElementById('view-receiver').innerText = receiver;
+            document.getElementById('view-sender').innerText = sender;
+            document.getElementById('view-message').innerText = message;
+            document.getElementById('view-owner-name').innerText = sender; 
         }
 
         function updateBankUI() {
@@ -416,14 +430,13 @@
             document.getElementById('bank-number').innerText = config.n;
             document.getElementById('qr-img').src = config.qr;
 
-            // Điền vào settings form
             document.getElementById('set-holder').value = config.h;
             document.getElementById('set-bank').value = config.b;
             document.getElementById('set-number').value = config.n;
             document.getElementById('set-qr').value = config.qr.startsWith('data:') ? '' : config.qr;
         }
 
-        // --- CHỨC NĂNG TẠO LINK (QUAN TRỌNG NHẤT) ---
+        // --- CHỨC NĂNG TẠO LINK ---
         function generateLinkAndCopy() {
             const sender = document.getElementById('inputSender').value.trim();
             const receiver = document.getElementById('inputReceiver').value.trim();
@@ -434,28 +447,22 @@
                 return;
             }
 
-            // Tạo object dữ liệu
             const dataObj = {
-                h: config.h, b: config.b, n: config.n, qr: config.qr, // Ngân hàng
-                s: sender, r: receiver, m: msg // Tin nhắn
+                h: config.h, b: config.b, n: config.n, qr: config.qr,
+                s: sender, r: receiver, m: msg
             };
 
-            // Mã hóa an toàn (Hỗ trợ tiếng Việt tuyệt đối)
             const jsonStr = JSON.stringify(dataObj);
             const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
             
-            // Tạo link
             const baseUrl = window.location.href.split('?')[0];
             const finalLink = `${baseUrl}?data=${encoded}`;
 
-            // 1. Cập nhật thanh địa chỉ (để nếu user copy thanh địa chỉ cũng đúng)
             window.history.pushState({}, '', finalLink);
 
-            // 2. Hiện link ra box
             document.getElementById('generated-link-box').style.display = 'block';
             document.getElementById('final-link-text').innerText = finalLink;
 
-            // 3. Copy clipboard
             navigator.clipboard.writeText(finalLink)
                 .then(() => showToast("Đã COPY link! Gửi ngay cho bạn bè."))
                 .catch(() => showToast("Không tự copy được. Hãy copy link ở dưới!"));
@@ -464,19 +471,16 @@
         function switchToEditMode() {
             document.getElementById('view-mode-area').classList.add('hidden');
             document.getElementById('edit-mode-area').classList.remove('hidden');
-            // Xóa dữ liệu cũ để nhập mới
-            document.getElementById('inputReceiver').value = "";
-            document.getElementById('inputMessage').value = "";
-            // Giữ lại tên người gửi cũ làm tên người nhận mới (gợi ý)
-            const oldSender = document.getElementById('view-sender').innerText;
-            if(oldSender) document.getElementById('inputSender').value = oldSender;
             
-            // Reset URL về trắng
+            if(!document.getElementById('inputSender').value) document.getElementById('inputSender').value = MY_DATA.sender;
+            if(!document.getElementById('inputReceiver').value) document.getElementById('inputReceiver').value = MY_DATA.receiver;
+            if(!document.getElementById('inputMessage').value) document.getElementById('inputMessage').value = MY_DATA.message;
+
             const baseUrl = window.location.href.split('?')[0];
             window.history.pushState({}, '', baseUrl);
         }
 
-        // --- CÁC HÀM TIỆN ÍCH ---
+        // --- TIỆN ÍCH ---
         function openSettings() { document.getElementById('settingsModal').classList.add('show'); }
         function closeSettings() { document.getElementById('settingsModal').classList.remove('show'); }
         
@@ -506,8 +510,7 @@
         }
 
         function autoFillWish() {
-            const rand = config.greetings[Math.floor(Math.random() * config.greetings.length)];
-            document.getElementById('inputMessage').value = rand;
+            document.getElementById('inputMessage').value = MY_DATA.message;
         }
 
         window.onclick = function(e) {
